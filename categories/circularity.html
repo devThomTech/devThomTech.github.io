@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circularity</title>
+
+<style>
+/* ===============================
+   GLOBAL – Apple-like foundation
+================================ */
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1400px at 15% 10%, rgba(180,200,255,0.45), transparent 60%),
+    radial-gradient(1200px at 85% 20%, rgba(180,235,220,0.45), transparent 55%),
+    radial-gradient(1100px at 50% 85%, rgba(245,200,220,0.40), transparent 60%),
+    linear-gradient(
+      180deg,
+      #eaf1ff,
+      #ffffff 42%,
+      #eef8f4
+    );
+
+  background-size:200% 200%;
+  min-height:200vh;
+  background-attachment:scroll;
+  overflow-x:hidden;
+}
+
+/* ===============================
+   ACCENT BACKGROUND
+================================ */
+.accent-bg{
+  position:fixed;
+  inset:-40%;
+  z-index:-1;
+
+  background:
+    radial-gradient(900px at 20% 30%, rgba(140,180,255,0.35), transparent 60%),
+    radial-gradient(1000px at 80% 25%, rgba(180,240,220,0.35), transparent 60%),
+    radial-gradient(900px at 50% 80%, rgba(245,200,220,0.30), transparent 60%);
+
+  animation: accentMove 45s ease-in-out infinite;
+}
+
+@keyframes accentMove{
+  0%{ transform:translate(0,0); }
+  50%{ transform:translate(-4%, -3%); }
+  100%{ transform:translate(0,0); }
+}
+
+/* ===============================
+   TOP NAV – Apple translucent
+================================ */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  display:flex;
+  justify-content:center;
+  gap:32px;
+
+  padding:18px 24px;
+
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.topbar a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+  position:relative;
+}
+
+.topbar a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#0071e3;
+  transition:width .25s ease;
+}
+
+.topbar a:hover::after{
+  width:100%;
+}
+
+/* ===============================
+   CONTAINER
+================================ */
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:80px 24px 120px;
+}
+
+/* ===============================
+   HERO
+================================ */
+.hero{
+  text-align:center;
+  margin-bottom:80px;
+}
+
+.hero h1{
+  font-size:56px;
+  font-weight:700;
+  letter-spacing:-0.035em;
+  margin-bottom:12px;
+}
+
+.hero-sub{
+  font-size:18px;
+  color:#6e6e73;
+}
+
+/* ===============================
+   TERM CARDS GRID
+================================ */
+.term-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px;
+}
+
+@media(max-width:1100px){
+  .term-grid{ grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:640px){
+  .term-grid{ grid-template-columns:1fr; }
+}
+
+/* ===============================
+   TERM CARD
+================================ */
+.term-card{
+  height:130px;
+  border-radius:28px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-decoration:none;
+  color:#1d1d1f;
+
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(18px);
+
+  box-shadow:0 20px 40px rgba(0,0,0,0.10);
+
+  transition:
+    transform .25s cubic-bezier(.4,0,.2,1),
+    box-shadow .25s ease;
+}
+
+.term-card:hover{
+  transform:translateY(-8px) scale(1.05);
+  box-shadow:0 36px 70px rgba(0,0,0,0.16);
+}
+
+.term-title{
+  font-size:18px;
+  font-weight:600;
+  text-align:center;
+  padding:0 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="accent-bg"></div>
+
+<header class="topbar">
+  <a href="index.html">Home</a>
+  <a href="categories.html">Categories</a>
+  <a href="sources.html">Sources</a>
+  <a href="references.html">Ref Documents</a>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h1>Circularity</h1>
+    <p class="hero-sub">Standards in this category</p>
+  </section>
+
+  <section class="term-grid">
+    
+    <a class="term-card" href="../terms/biological-recycling.html">
+      <div class="term-title">biological recycling</div>
+    </a>
+    
+    <a class="term-card" href="../terms/chemical-recycling.html">
+      <div class="term-title">chemical recycling</div>
+    </a>
+    
+    <a class="term-card" href="../terms/circular.html">
+      <div class="term-title">circular</div>
+    </a>
+    
+    <a class="term-card" href="../terms/circular-economy.html">
+      <div class="term-title">circular economy</div>
+    </a>
+    
+    <a class="term-card" href="../terms/circular-product-design.html">
+      <div class="term-title">circular product design</div>
+    </a>
+    
+    <a class="term-card" href="../terms/circularity.html">
+      <div class="term-title">circularity</div>
+    </a>
+    
+    <a class="term-card" href="../terms/circularity-aspect.html">
+      <div class="term-title">circularity aspect</div>
+    </a>
+    
+    <a class="term-card" href="../terms/circularity-assessment.html">
+      <div class="term-title">circularity assessment</div>
+    </a>
+    
+    <a class="term-card" href="../terms/circularity-measurement.html">
+      <div class="term-title">circularity measurement</div>
+    </a>
+    
+    <a class="term-card" href="../terms/circularity-performance.html">
+      <div class="term-title">circularity performance</div>
+    </a>
+    
+    <a class="term-card" href="../terms/data-traceability.html">
+      <div class="term-title">data traceability</div>
+    </a>
+    
+    <a class="term-card" href="../terms/energy-recovery.html">
+      <div class="term-title">energy recovery</div>
+    </a>
+    
+    <a class="term-card" href="../terms/environmentally-conscious-design.html">
+      <div class="term-title">environmentally conscious design</div>
+    </a>
+    
+    <a class="term-card" href="../terms/feedstock-recycling.html">
+      <div class="term-title">feedstock recycling</div>
+    </a>
+    
+    <a class="term-card" href="../terms/material-circularity.html">
+      <div class="term-title">material circularity</div>
+    </a>
+    
+    <a class="term-card" href="../terms/material-efficiency.html">
+      <div class="term-title">material efficiency</div>
+    </a>
+    
+    <a class="term-card" href="../terms/material-recovery.html">
+      <div class="term-title">material recovery</div>
+    </a>
+    
+    <a class="term-card" href="../terms/mechanical-recycling.html">
+      <div class="term-title">mechanical recycling</div>
+    </a>
+    
+    <a class="term-card" href="../terms/modular.html">
+      <div class="term-title">modular</div>
+    </a>
+    
+    <a class="term-card" href="../terms/organic-recycling.html">
+      <div class="term-title">organic recycling</div>
+    </a>
+    
+    <a class="term-card" href="../terms/post-consumer-material.html">
+      <div class="term-title">post-consumer material</div>
+    </a>
+    
+    <a class="term-card" href="../terms/post-consumer-recycled-material.html">
+      <div class="term-title">post-consumer recycled material</div>
+    </a>
+    
+    <a class="term-card" href="../terms/pre-consumer-material.html">
+      <div class="term-title">pre-consumer material</div>
+    </a>
+    
+    <a class="term-card" href="../terms/pre-consumer-recycled-material.html">
+      <div class="term-title">pre-consumer recycled material</div>
+    </a>
+    
+    <a class="term-card" href="../terms/preparing-for-re-use.html">
+      <div class="term-title">preparing for re-use</div>
+    </a>
+    
+    <a class="term-card" href="../terms/preparing-for-re-use-operator.html">
+      <div class="term-title">preparing for re-use operator</div>
+    </a>
+    
+    <a class="term-card" href="../terms/product-circularity-data-sheet.html">
+      <div class="term-title">product circularity data sheet</div>
+    </a>
+    
+    <a class="term-card" href="../terms/product-circularity-data-sheet-statement.html">
+      <div class="term-title">product circularity data sheet statement</div>
+    </a>
+    
+    <a class="term-card" href="../terms/product-circularity-data-sheet-template.html">
+      <div class="term-title">product circularity data sheet template</div>
+    </a>
+    
+    <a class="term-card" href="../terms/re-usable-electrical-and-electronic-equipment.html">
+      <div class="term-title">re-usable electrical and electronic equipment</div>
+    </a>
+    
+    <a class="term-card" href="../terms/re-use.html">
+      <div class="term-title">re-use</div>
+    </a>
+    
+    <a class="term-card" href="../terms/recoverability.html">
+      <div class="term-title">recoverability</div>
+    </a>
+    
+    <a class="term-card" href="../terms/recovered-material.html">
+      <div class="term-title">recovered material</div>
+    </a>
+    
+    <a class="term-card" href="../terms/recovery.html">
+      <div class="term-title">recovery</div>
+    </a>
+    
+    <a class="term-card" href="../terms/recyclability.html">
+      <div class="term-title">recyclability</div>
+    </a>
+    
+    <a class="term-card" href="../terms/recyclate.html">
+      <div class="term-title">recyclate</div>
+    </a>
+    
+    <a class="term-card" href="../terms/recycled-content.html">
+      <div class="term-title">recycled content</div>
+    </a>
+    
+    <a class="term-card" href="../terms/recycled-material.html">
+      <div class="term-title">recycled material</div>
+    </a>
+    
+    <a class="term-card" href="../terms/recycling.html">
+      <div class="term-title">recycling</div>
+    </a>
+    
+    <a class="term-card" href="../terms/refurbishing.html">
+      <div class="term-title">refurbishing</div>
+    </a>
+    
+    <a class="term-card" href="../terms/regrind.html">
+      <div class="term-title">regrind</div>
+    </a>
+    
+    <a class="term-card" href="../terms/remanufacture.html">
+      <div class="term-title">remanufacture</div>
+    </a>
+    
+    <a class="term-card" href="../terms/remanufacturing.html">
+      <div class="term-title">remanufacturing</div>
+    </a>
+    
+    <a class="term-card" href="../terms/renewable-energy.html">
+      <div class="term-title">renewable energy</div>
+    </a>
+    
+    <a class="term-card" href="../terms/reprocessing.html">
+      <div class="term-title">reprocessing</div>
+    </a>
+    
+    <a class="term-card" href="../terms/reusability.html">
+      <div class="term-title">reusability</div>
+    </a>
+    
+    <a class="term-card" href="../terms/reuse.html">
+      <div class="term-title">reuse</div>
+    </a>
+    
+    <a class="term-card" href="../terms/reused-content.html">
+      <div class="term-title">reused content</div>
+    </a>
+    
+    <a class="term-card" href="../terms/secondary-material.html">
+      <div class="term-title">secondary material</div>
+    </a>
+    
+    <a class="term-card" href="../terms/urban-mining.html">
+      <div class="term-title">urban mining</div>
+    </a>
+    
+    <a class="term-card" href="../terms/viable-recovery.html">
+      <div class="term-title">viable recovery</div>
+    </a>
+    
+  </section>
+
+</main>
+
+<script>
+/* Subtle parallax – Safari safe */
+window.addEventListener("scroll",()=>{
+  document.body.style.backgroundPosition =
+    `center ${-window.scrollY * 0.08}px`;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ISO 15270</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1200px at 15% 10%, #dbe6ff, transparent 60%),
+    radial-gradient(1100px at 85% 20%, #e3f6ef, transparent 55%),
+    radial-gradient(1000px at 50% 90%, #fde7f3, transparent 60%),
+    linear-gradient(180deg,#edf3ff,#ffffff 45%,#f6f2ff);
+
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* TOP NAV */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+
+  padding:14px 24px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.back-link{
+  font-size:.9rem;
+  font-weight:500;
+  text-decoration:none;
+  color:#1d1d1f;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.nav-center{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:40px 20px 100px;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+
+/* HEADER */
+.page-header{
+  text-align:center;
+}
+
+.page-header h1{
+  font-size:2.6rem;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin:0 0 10px;
+}
+
+.page-header p{
+  margin:0;
+  color:#6e6e73;
+  font-size:1rem;
+}
+
+/* LIST */
+.definitions-list{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.definition-card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:24px 26px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.10);
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.definition-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 26px 52px rgba(0,0,0,0.16);
+}
+
+/* CLICKABLE HEADER */
+.link-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+
+  text-decoration:none;
+  color:inherit;
+  cursor:pointer;
+}
+
+.link-wrapper:hover .term-name{
+  text-decoration:underline;
+}
+
+.term-name{
+  font-weight:700;
+  font-size:1.1rem;
+}
+
+/* MODIFIED BADGE ONLY */
+.status{
+  font-size:.75rem;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  text-transform:uppercase;
+}
+
+.status.modified{
+  background:#ffccd5;
+  color:#7a1c2f;
+}
+
+.definition-text{
+  font-size:1rem;
+  line-height:1.6;
+  text-align:justify;
+  color:#222;
+}
+
+@media(max-width:700px){
+  .page-header h1{font-size:2.2rem}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="javascript:history.back()" class="back-link">← Back</a>
+
+  <nav class="nav-center">
+    <a href="../index.html">Home</a>
+    <a href="../categories.html">Categories</a>
+    <a href="../sources.html">Sources</a>
+    <a href="../references.html">Ref Documents</a>
+  </nav>
+
+  <div></div>
+</header>
+
+<main class="container">
+
+  <section class="page-header">
+    <h1>ISO 15270</h1>
+    
+      <p>Plastics — Guidelines for the recovery and recycling of plastics waste</p>
+    
+  </section>
+
+  <section class="definitions-list">
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/biodegradation.html">
+          <div class="term-name">biodegradation</div>
+
+          
+        </a>
+
+        <div class="definition-text">degradation caused by biological activity, especially by enzymatic action, leading to a significant change in the chemical structure of a material</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/biological-recycling.html">
+          <div class="term-name">biological recycling</div>
+
+          
+        </a>
+
+        <div class="definition-text">aerobic  (composting)  or  anaerobic  (digestion)  treatment  of  biodegradable  plastics  waste  under  controlled  conditions using micro-organisms to produce, in the presence of oxygen, stabilized organic residues, carbon dioxide  and  water  or,  in  the  absence  of  oxygen,  stabilized  organic  residues,  methane,  carbon  dioxide  and  water</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/collection.html">
+          <div class="term-name">collection</div>
+
+          
+        </a>
+
+        <div class="definition-text">logistical process of moving plastics waste from its source to a place where it can be recovered</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/feedstock-recycling.html">
+          <div class="term-name">feedstock recycling</div>
+
+          
+        </a>
+
+        <div class="definition-text">conversion  to  monomer  or  production  of  new  raw  materials  by  changing  the  chemical  structure  of  plastics  waste through cracking, gasification or depolymerization, excluding energy recovery and incineration</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/organic-recycling.html">
+          <div class="term-name">organic recycling</div>
+
+          
+        </a>
+
+        <div class="definition-text">controlled microbiological treatment of biodegradable plastics waste under aerobic or anaerobic conditions</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/post-consumer.html">
+          <div class="term-name">post-consumer</div>
+
+          
+        </a>
+
+        <div class="definition-text">descriptive  term  covering  material,  generated  by  the  end-users  of  products,  that  has  fulfilled  its  intended  purpose or can no longer be used (including material returned from within the distribution chain)</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/pre-consumer.html">
+          <div class="term-name">pre-consumer</div>
+
+          
+        </a>
+
+        <div class="definition-text">descriptive term covering material diverted during a manufacturing process</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/re-use.html">
+          <div class="term-name">re-use</div>
+
+          
+        </a>
+
+        <div class="definition-text">use of a product more than once in its original form</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/recovered-material.html">
+          <div class="term-name">recovered material</div>
+
+          
+        </a>
+
+        <div class="definition-text">plastics  material  that  has  been  separated,  diverted  or  removed  from  the  solid-waste  stream  in  order  to  be  recycled or used to substitute virgin raw materials</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/recyclate.html">
+          <div class="term-name">recyclate</div>
+
+          
+        </a>
+
+        <div class="definition-text">plastics material resulting from the recycling of plastics waste</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/regrind.html">
+          <div class="term-name">regrind</div>
+
+          
+        </a>
+
+        <div class="definition-text">shredded and/or granulated recovered plastics material in the form of free-flowing material</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/shredding.html">
+          <div class="term-name">shredding</div>
+
+          
+        </a>
+
+        <div class="definition-text">any mechanical process by which plastics waste is fragmented into irregular pieces of any dimension or shape</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/waste.html">
+          <div class="term-name">waste</div>
+
+          
+        </a>
+
+        <div class="definition-text">any material or object which the holder discards, or intends to discard, or is required to discard</div>
+
+      </div>
+    
+  </section>
+
+</main>
+
+</body>
+</html>

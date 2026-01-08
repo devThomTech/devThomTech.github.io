@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ISO 59040</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1200px at 15% 10%, #dbe6ff, transparent 60%),
+    radial-gradient(1100px at 85% 20%, #e3f6ef, transparent 55%),
+    radial-gradient(1000px at 50% 90%, #fde7f3, transparent 60%),
+    linear-gradient(180deg,#edf3ff,#ffffff 45%,#f6f2ff);
+
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* TOP NAV */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+
+  padding:14px 24px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.back-link{
+  font-size:.9rem;
+  font-weight:500;
+  text-decoration:none;
+  color:#1d1d1f;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.nav-center{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:40px 20px 100px;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+
+/* HEADER */
+.page-header{
+  text-align:center;
+}
+
+.page-header h1{
+  font-size:2.6rem;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin:0 0 10px;
+}
+
+.page-header p{
+  margin:0;
+  color:#6e6e73;
+  font-size:1rem;
+}
+
+/* LIST */
+.definitions-list{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.definition-card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:24px 26px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.10);
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.definition-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 26px 52px rgba(0,0,0,0.16);
+}
+
+/* CLICKABLE HEADER */
+.link-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+
+  text-decoration:none;
+  color:inherit;
+  cursor:pointer;
+}
+
+.link-wrapper:hover .term-name{
+  text-decoration:underline;
+}
+
+.term-name{
+  font-weight:700;
+  font-size:1.1rem;
+}
+
+/* MODIFIED BADGE ONLY */
+.status{
+  font-size:.75rem;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  text-transform:uppercase;
+}
+
+.status.modified{
+  background:#ffccd5;
+  color:#7a1c2f;
+}
+
+.definition-text{
+  font-size:1rem;
+  line-height:1.6;
+  text-align:justify;
+  color:#222;
+}
+
+@media(max-width:700px){
+  .page-header h1{font-size:2.2rem}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="javascript:history.back()" class="back-link">← Back</a>
+
+  <nav class="nav-center">
+    <a href="../index.html">Home</a>
+    <a href="../categories.html">Categories</a>
+    <a href="../sources.html">Sources</a>
+    <a href="../references.html">Ref Documents</a>
+  </nav>
+
+  <div></div>
+</header>
+
+<main class="container">
+
+  <section class="page-header">
+    <h1>ISO 59040</h1>
+    
+      <p>Circular economy — Product circularity data sheet</p>
+    
+  </section>
+
+  <section class="definitions-list">
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/audit.html">
+          <div class="term-name">audit</div>
+
+          
+        </a>
+
+        <div class="definition-text">process for obtaining relevant information about an object of conformity assessment and evaluating it objectively to determine the extent to which specified requirements are fulfilled</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/demounting.html">
+          <div class="term-name">demounting</div>
+
+          
+        </a>
+
+        <div class="definition-text">process of removing a product from its mounting or setting, without damaging the product or its performance or contaminating other products or assemblies</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/disassembly.html">
+          <div class="term-name">disassembly</div>
+
+          
+        </a>
+
+        <div class="definition-text">process whereby a product is taken apart in such a way that it can subsequently be reassembled and made operational</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/dismantling.html">
+          <div class="term-name">dismantling</div>
+
+          
+        </a>
+
+        <div class="definition-text">process whereby a product is taken apart in such a way that it is not intended to be reassembled and made operational</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/hazardous-substance.html">
+          <div class="term-name">hazardous substance</div>
+
+          
+        </a>
+
+        <div class="definition-text">substance which can adversely affect human health or the environment with immediate or retarded effect, either by itself or through interaction with other factors</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/interoperability.html">
+          <div class="term-name">interoperability</div>
+
+          
+        </a>
+
+        <div class="definition-text">ability of organizations to communicate and interact effectively</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/post-consumer-recycled-material.html">
+          <div class="term-name">post-consumer recycled material</div>
+
+          
+        </a>
+
+        <div class="definition-text">material that has been reprocessed from waste from end-users</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/pre-consumer-recycled-material.html">
+          <div class="term-name">pre-consumer recycled material</div>
+
+          
+        </a>
+
+        <div class="definition-text">material that has been reprocessed from waste material diverted from manufacturing process</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/product-circularity-data-sheet.html">
+          <div class="term-name">product circularity data sheet</div>
+
+          
+        </a>
+
+        <div class="definition-text">product declaration which presents standardized information on the circularity aspects of a product that can be used partially or entirely by other interested parties to enable evaluation of product circularity</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/product-circularity-data-sheet-statement.html">
+          <div class="term-name">product circularity data sheet statement</div>
+
+          
+        </a>
+
+        <div class="definition-text">information that describes circularity aspects of a product in a True or False format that is verifiable</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/product-circularity-data-sheet-template.html">
+          <div class="term-name">product circularity data sheet template</div>
+
+          
+        </a>
+
+        <div class="definition-text">form consisting of business information, PCDS statements and supplementary information</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/recycled-content.html">
+          <div class="term-name">recycled content</div>
+
+          
+        </a>
+
+        <div class="definition-text">proportion, by mass, of recycled material in a product</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/renewable-energy.html">
+          <div class="term-name">renewable energy</div>
+
+          
+        </a>
+
+        <div class="definition-text">energy generated from a renewable resource</div>
+
+      </div>
+    
+  </section>
+
+</main>
+
+</body>
+</html>

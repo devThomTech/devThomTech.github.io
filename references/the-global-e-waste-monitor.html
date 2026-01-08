@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Global E-Waste Monitor</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1200px at 15% 10%, #dbe6ff, transparent 60%),
+    radial-gradient(1100px at 85% 20%, #e3f6ef, transparent 55%),
+    radial-gradient(1000px at 50% 90%, #fde7f3, transparent 60%),
+    linear-gradient(180deg,#edf3ff,#ffffff 45%,#f6f2ff);
+
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* TOP NAV */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+
+  padding:14px 24px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.back-link{
+  font-size:.9rem;
+  font-weight:500;
+  text-decoration:none;
+  color:#1d1d1f;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.nav-center{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:40px 20px 100px;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+
+/* HEADER */
+.page-header{
+  text-align:center;
+}
+
+.page-header h1{
+  font-size:2.6rem;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin:0 0 10px;
+}
+
+.page-header p{
+  margin:0;
+  color:#6e6e73;
+  font-size:1rem;
+}
+
+/* LIST */
+.definitions-list{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.definition-card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:24px 26px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.10);
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.definition-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 26px 52px rgba(0,0,0,0.16);
+}
+
+/* CLICKABLE HEADER */
+.link-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+
+  text-decoration:none;
+  color:inherit;
+  cursor:pointer;
+}
+
+.link-wrapper:hover .term-name{
+  text-decoration:underline;
+}
+
+.term-name{
+  font-weight:700;
+  font-size:1.1rem;
+}
+
+/* MODIFIED BADGE ONLY */
+.status{
+  font-size:.75rem;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  text-transform:uppercase;
+}
+
+.status.modified{
+  background:#ffccd5;
+  color:#7a1c2f;
+}
+
+.definition-text{
+  font-size:1rem;
+  line-height:1.6;
+  text-align:justify;
+  color:#222;
+}
+
+@media(max-width:700px){
+  .page-header h1{font-size:2.2rem}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="javascript:history.back()" class="back-link">← Back</a>
+
+  <nav class="nav-center">
+    <a href="../index.html">Home</a>
+    <a href="../categories.html">Categories</a>
+    <a href="../sources.html">Sources</a>
+    <a href="../references.html">Ref Documents</a>
+  </nav>
+
+  <div></div>
+</header>
+
+<main class="container">
+
+  <section class="page-header">
+    <h1>The Global E-Waste Monitor</h1>
+    
+      <p>The Global E-Waste Monitor</p>
+    
+  </section>
+
+  <section class="definitions-list">
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/e-waste-collection-rate.html">
+          <div class="term-name">E-waste collection rate</div>
+
+          
+        </a>
+
+        <div class="definition-text">alculated by dividing the amount of e-waste formally collected and managed (indicator 2) by the amount of e-waste generated (indicator 1) times 100 per cent (unit: per cent).</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/e-waste-formally-collected-and-managed.html">
+          <div class="term-name">E-waste formally collected and managed</div>
+
+          
+        </a>
+
+        <div class="definition-text">This represents the amount of e-waste documented to be separately collected and managed through formal waste management systems.</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/electrical-and-electronic-equipment.html">
+          <div class="term-name">electrical and electronic equipment</div>
+
+          
+        </a>
+
+        <div class="definition-text">EEE refers to all products with circuitry or electrical components and a power or battery supply</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/non-viable-recovery.html">
+          <div class="term-name">non-viable recovery</div>
+
+          
+        </a>
+
+        <div class="definition-text">Non-viable recovery is interpreted as the resources that are lost in the e-waste management process as a result of inefficiencies and losses that occur during waste management.</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/total-e-waste-generated.html">
+          <div class="term-name">total e-waste generated</div>
+
+          
+        </a>
+
+        <div class="definition-text">This indicator is defined as the amount of discarded electrical and electronic products (e-waste) resulting from consumption within a national territory during a given reporting year, prior to any collection, reuse, treatment, or export.</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/total-eee-placed-on-the-market-pom.html">
+          <div class="term-name">total EEE Placed on the Market (POM)</div>
+
+          
+        </a>
+
+        <div class="definition-text">This represents the size of the national EEE goods market, or consumption by households, economic units.</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/urban-mining.html">
+          <div class="term-name">urban mining</div>
+
+          
+        </a>
+
+        <div class="definition-text">urban mining (i.e. the extraction of resources from waste instead of the Earth’s crust)</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/viable-recovery.html">
+          <div class="term-name">viable recovery</div>
+
+          
+        </a>
+
+        <div class="definition-text">Viable recovery is defined as the resources that are currently recovered as secondary resources.</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/waste-electrical-and-electronic-equipment.html">
+          <div class="term-name">waste electrical and electronic equipment</div>
+
+          
+        </a>
+
+        <div class="definition-text">EEE becomes e-waste (or WEEE) once it has been discarded by its owner as waste without the intent of reuse</div>
+
+      </div>
+    
+  </section>
+
+</main>
+
+</body>
+</html>

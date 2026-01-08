@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Standards</title>
+
+<style>
+/* ===============================
+   GLOBAL – Apple-like foundation
+================================ */
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1400px at 15% 10%, rgba(180,200,255,0.45), transparent 60%),
+    radial-gradient(1200px at 85% 20%, rgba(180,235,220,0.45), transparent 55%),
+    radial-gradient(1100px at 50% 85%, rgba(245,200,220,0.40), transparent 60%),
+    linear-gradient(
+      180deg,
+      #eaf1ff,
+      #ffffff 42%,
+      #eef8f4
+    );
+  background-size: 200% 200%;
+  min-height: 200vh;
+  background-attachment:scroll;
+  overflow-x:hidden;
+}
+
+/* ===============================
+   TOP NAV – Apple translucent
+================================ */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  display:flex;
+  justify-content:center;
+  gap:32px;
+
+  padding:18px 24px;
+
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.topbar a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+  position:relative;
+}
+
+.topbar a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#0071e3;
+  transition:width .25s ease;
+}
+
+.topbar a:hover::after{
+  width:100%;
+}
+
+/* ===============================
+   CONTAINER
+================================ */
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:80px 24px 100px;
+}
+
+/* ===============================
+   HERO / SEARCH
+================================ */
+.hero{
+  text-align:center;
+  margin-bottom:80px;
+}
+
+.hero h1{
+  font-size:60px;
+  font-weight:700;
+  letter-spacing:-0.035em;
+  margin-bottom:10px;
+}
+
+.hero-sub{
+  font-size:18px;
+  color:#6e6e73;
+  margin-bottom:44px;
+}
+
+.search{
+  width:520px;
+  max-width:90%;
+  padding:18px 22px;
+
+  border-radius:22px;
+  border:1px solid rgba(0,0,0,0.08);
+
+  font-size:18px;
+  font-weight:500;
+
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(18px);
+
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+
+  outline:none;
+  transition:all .25s ease;
+}
+
+.search::placeholder{
+  color:#8e8e93;
+}
+
+.search:focus{
+  transform:scale(1.03);
+  box-shadow:0 30px 60px rgba(0,0,0,0.18);
+}
+
+/* ===============================
+   SEARCH RESULTS
+================================ */
+.results{
+  list-style:none;
+  padding:0;
+  margin:16px auto 0;
+  width:520px;
+  max-width:90%;
+
+  background:white;
+  border-radius:18px;
+  box-shadow:0 30px 60px rgba(0,0,0,0.18);
+  overflow:hidden;
+}
+
+.results li a{
+  display:block;
+  padding:14px 18px;
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+}
+
+.results li a:hover{
+  background:#f5f5f7;
+}
+
+/* ===============================
+   CARDS GRID
+================================ */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px;
+}
+
+@media(max-width:1100px){
+  .cards{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:640px){
+  .cards{grid-template-columns:1fr;}
+}
+
+/* ===============================
+   TERM CARDS – Apple Cards
+================================ */
+.term-card{
+  height:130px;
+  border-radius:28px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  text-decoration:none;
+  color:#1d1d1f;
+
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(16px);
+
+  box-shadow:0 20px 40px rgba(0,0,0,0.10);
+
+  transition:
+    transform .25s cubic-bezier(.4,0,.2,1),
+    box-shadow .25s ease;
+  transform:scale(1);
+}
+
+.term-card:hover{
+  transform:translateY(-8px) scale(1.05);
+  box-shadow:0 36px 70px rgba(0,0,0,0.16);
+}
+
+.term-title{
+  font-size:18px;
+  font-weight:600;
+  text-align:center;
+  padding:0 16px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="index.html">Home</a>
+  <a href="categories.html">Categories</a>
+  <a href="sources.html">Sources</a>
+  <a href="references.html">Ref Documents</a>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h1>Standards</h1>
+    <p class="hero-sub">Environmental & normative standards</p>
+
+    <input id="search" class="search" placeholder="Search standards">
+    <ul id="results" class="results"></ul>
+  </section>
+
+  <section class="cards">
+    
+    <a class="term-card" href="terms/acceptor.html">
+      <div class="term-title">acceptor</div>
+    </a>
+    
+    <a class="term-card" href="terms/allocation.html">
+      <div class="term-title">allocation</div>
+    </a>
+    
+    <a class="term-card" href="terms/audit.html">
+      <div class="term-title">audit</div>
+    </a>
+    
+    <a class="term-card" href="terms/backfilling.html">
+      <div class="term-title">backfilling</div>
+    </a>
+    
+    <a class="term-card" href="terms/biodegradation.html">
+      <div class="term-title">biodegradation</div>
+    </a>
+    
+    <a class="term-card" href="terms/biological-recycling.html">
+      <div class="term-title">biological recycling</div>
+    </a>
+    
+    <a class="term-card" href="terms/chain-of-custody.html">
+      <div class="term-title">chain of custody</div>
+    </a>
+    
+    <a class="term-card" href="terms/chemical-recycling.html">
+      <div class="term-title">chemical recycling</div>
+    </a>
+    
+    <a class="term-card" href="terms/circular.html">
+      <div class="term-title">circular</div>
+    </a>
+    
+    <a class="term-card" href="terms/circular-economy.html">
+      <div class="term-title">circular economy</div>
+    </a>
+    
+    <a class="term-card" href="terms/circular-product-design.html">
+      <div class="term-title">circular product design</div>
+    </a>
+    
+    <a class="term-card" href="terms/circularity.html">
+      <div class="term-title">circularity</div>
+    </a>
+    
+    <a class="term-card" href="terms/circularity-aspect.html">
+      <div class="term-title">circularity aspect</div>
+    </a>
+    
+    <a class="term-card" href="terms/circularity-assessment.html">
+      <div class="term-title">circularity assessment</div>
+    </a>
+    
+    <a class="term-card" href="terms/circularity-indicator.html">
+      <div class="term-title">circularity indicator</div>
+    </a>
+    
+    <a class="term-card" href="terms/circularity-measurement.html">
+      <div class="term-title">circularity measurement</div>
+    </a>
+    
+    <a class="term-card" href="terms/circularity-performance.html">
+      <div class="term-title">circularity performance</div>
+    </a>
+    
+    <a class="term-card" href="terms/co-product.html">
+      <div class="term-title">co-product</div>
+    </a>
+    
+    <a class="term-card" href="terms/collection.html">
+      <div class="term-title">collection</div>
+    </a>
+    
+    <a class="term-card" href="terms/collection-facility.html">
+      <div class="term-title">collection facility</div>
+    </a>
+    
+    <a class="term-card" href="terms/component.html">
+      <div class="term-title">component</div>
+    </a>
+    
+    <a class="term-card" href="terms/controlled-landfill.html">
+      <div class="term-title">controlled landfill</div>
+    </a>
+    
+    <a class="term-card" href="terms/corrective-maintenance.html">
+      <div class="term-title">corrective maintenance</div>
+    </a>
+    
+    <a class="term-card" href="terms/critical-raw-material.html">
+      <div class="term-title">critical raw material</div>
+    </a>
+    
+    <a class="term-card" href="terms/cut-off-criteria.html">
+      <div class="term-title">cut-off criteria</div>
+    </a>
+    
+    <a class="term-card" href="terms/data-traceability.html">
+      <div class="term-title">data traceability</div>
+    </a>
+    
+    <a class="term-card" href="terms/de-pollution.html">
+      <div class="term-title">de-pollution</div>
+    </a>
+    
+    <a class="term-card" href="terms/declarable-substance.html">
+      <div class="term-title">declarable substance</div>
+    </a>
+    
+    <a class="term-card" href="terms/declarable-substance-group.html">
+      <div class="term-title">declarable substance group</div>
+    </a>
+    
+    <a class="term-card" href="terms/declarable-substance-list.html">
+      <div class="term-title">declarable substance list</div>
+    </a>
+    
+    <a class="term-card" href="terms/declared-unit.html">
+      <div class="term-title">declared unit</div>
+    </a>
+    
+    <a class="term-card" href="terms/demounting.html">
+      <div class="term-title">demounting</div>
+    </a>
+    
+    <a class="term-card" href="terms/disassembly.html">
+      <div class="term-title">disassembly</div>
+    </a>
+    
+    <a class="term-card" href="terms/disjointment.html">
+      <div class="term-title">disjointment</div>
+    </a>
+    
+    <a class="term-card" href="terms/dismantlability.html">
+      <div class="term-title">dismantlability</div>
+    </a>
+    
+    <a class="term-card" href="terms/dismantling.html">
+      <div class="term-title">dismantling</div>
+    </a>
+    
+    <a class="term-card" href="terms/disposal.html">
+      <div class="term-title">disposal</div>
+    </a>
+    
+    <a class="term-card" href="terms/downstream-acceptor.html">
+      <div class="term-title">downstream acceptor</div>
+    </a>
+    
+    <a class="term-card" href="terms/durability.html">
+      <div class="term-title">durability</div>
+    </a>
+    
+    <a class="term-card" href="terms/e-waste-collection-rate.html">
+      <div class="term-title">E-waste collection rate</div>
+    </a>
+    
+    <a class="term-card" href="terms/e-waste-formally-collected-and-managed.html">
+      <div class="term-title">E-waste formally collected and managed</div>
+    </a>
+    
+    <a class="term-card" href="terms/electrical-and-electronic-equipment.html">
+      <div class="term-title">electrical and electronic equipment</div>
+    </a>
+    
+    <a class="term-card" href="terms/electronic-assembly.html">
+      <div class="term-title">electronic assembly</div>
+    </a>
+    
+    <a class="term-card" href="terms/electronic-component.html">
+      <div class="term-title">electronic component</div>
+    </a>
+    
+    <a class="term-card" href="terms/end-of-life.html">
+      <div class="term-title">end of life</div>
+    </a>
+    
+    <a class="term-card" href="terms/end-of-life-treatment.html">
+      <div class="term-title">end of life treatment</div>
+    </a>
+    
+    <a class="term-card" href="terms/end-of-use.html">
+      <div class="term-title">end of use</div>
+    </a>
+    
+    <a class="term-card" href="terms/end-of-waste.html">
+      <div class="term-title">end of waste</div>
+    </a>
+    
+    <a class="term-card" href="terms/energy-recovery.html">
+      <div class="term-title">energy recovery</div>
+    </a>
+    
+    <a class="term-card" href="terms/environmental-aspect.html">
+      <div class="term-title">environmental aspect</div>
+    </a>
+    
+    <a class="term-card" href="terms/environmental-impact.html">
+      <div class="term-title">environmental impact</div>
+    </a>
+    
+    <a class="term-card" href="terms/environmental-product-declaration.html">
+      <div class="term-title">environmental product declaration</div>
+    </a>
+    
+    <a class="term-card" href="terms/environmental-statement.html">
+      <div class="term-title">environmental statement</div>
+    </a>
+    
+    <a class="term-card" href="terms/environmental-statement-programme.html">
+      <div class="term-title">environmental statement programme</div>
+    </a>
+    
+    <a class="term-card" href="terms/environmentally-conscious-design.html">
+      <div class="term-title">environmentally conscious design</div>
+    </a>
+    
+    <a class="term-card" href="terms/feedstock-recycling.html">
+      <div class="term-title">feedstock recycling</div>
+    </a>
+    
+    <a class="term-card" href="terms/final-acceptor.html">
+      <div class="term-title">final acceptor</div>
+    </a>
+    
+    <a class="term-card" href="terms/first-acceptor.html">
+      <div class="term-title">first acceptor</div>
+    </a>
+    
+    <a class="term-card" href="terms/footprint.html">
+      <div class="term-title">footprint</div>
+    </a>
+    
+    <a class="term-card" href="terms/functional-analysis.html">
+      <div class="term-title">functional analysis</div>
+    </a>
+    
+    <a class="term-card" href="terms/functional-unit.html">
+      <div class="term-title">functional unit</div>
+    </a>
+    
+    <a class="term-card" href="terms/hazardous-substance.html">
+      <div class="term-title">hazardous substance</div>
+    </a>
+    
+    <a class="term-card" href="terms/hazardous-substances-and-preparation.html">
+      <div class="term-title">hazardous substances and preparation</div>
+    </a>
+    
+    <a class="term-card" href="terms/hazardous-waste.html">
+      <div class="term-title">hazardous waste</div>
+    </a>
+    
+    <a class="term-card" href="terms/homogenous-product-family.html">
+      <div class="term-title">homogenous product family</div>
+    </a>
+    
+    <a class="term-card" href="terms/intended-use.html">
+      <div class="term-title">intended use</div>
+    </a>
+    
+    <a class="term-card" href="terms/interoperability.html">
+      <div class="term-title">interoperability</div>
+    </a>
+    
+    <a class="term-card" href="terms/landfill.html">
+      <div class="term-title">landfill</div>
+    </a>
+    
+    <a class="term-card" href="terms/life-cycle.html">
+      <div class="term-title">life cycle</div>
+    </a>
+    
+    <a class="term-card" href="terms/life-cycle-assessment.html">
+      <div class="term-title">life cycle assessment</div>
+    </a>
+    
+    <a class="term-card" href="terms/life-cycle-inventory.html">
+      <div class="term-title">life cycle inventory</div>
+    </a>
+    
+    <a class="term-card" href="terms/life-cycle-inventory-analysis.html">
+      <div class="term-title">life cycle inventory analysis</div>
+    </a>
+    
+    <a class="term-card" href="terms/limiting-event.html">
+      <div class="term-title">limiting event</div>
+    </a>
+    
+    <a class="term-card" href="terms/limiting-state.html">
+      <div class="term-title">limiting state</div>
+    </a>
+    
+    <a class="term-card" href="terms/logistics.html">
+      <div class="term-title">logistics</div>
+    </a>
+    
+    <a class="term-card" href="terms/losses.html">
+      <div class="term-title">losses</div>
+    </a>
+    
+    <a class="term-card" href="terms/maintenance.html">
+      <div class="term-title">maintenance</div>
+    </a>
+    
+    <a class="term-card" href="terms/maintenance-waste.html">
+      <div class="term-title">maintenance waste</div>
+    </a>
+    
+    <a class="term-card" href="terms/manufacturer.html">
+      <div class="term-title">manufacturer</div>
+    </a>
+    
+    <a class="term-card" href="terms/material.html">
+      <div class="term-title">material</div>
+    </a>
+    
+    <a class="term-card" href="terms/material-circularity.html">
+      <div class="term-title">material circularity</div>
+    </a>
+    
+    <a class="term-card" href="terms/material-declaration.html">
+      <div class="term-title">material declaration</div>
+    </a>
+    
+    <a class="term-card" href="terms/material-efficiency.html">
+      <div class="term-title">material efficiency</div>
+    </a>
+    
+    <a class="term-card" href="terms/material-recovery.html">
+      <div class="term-title">material recovery</div>
+    </a>
+    
+    <a class="term-card" href="terms/mechanical-recycling.html">
+      <div class="term-title">mechanical recycling</div>
+    </a>
+    
+    <a class="term-card" href="terms/modular.html">
+      <div class="term-title">modular</div>
+    </a>
+    
+    <a class="term-card" href="terms/motor-system.html">
+      <div class="term-title">motor system</div>
+    </a>
+    
+    <a class="term-card" href="terms/non-regulated-critical-raw-material.html">
+      <div class="term-title">non-regulated critical raw material</div>
+    </a>
+    
+    <a class="term-card" href="terms/non-viable-recovery.html">
+      <div class="term-title">non-viable recovery</div>
+    </a>
+    
+    <a class="term-card" href="terms/normal-operating-conditions.html">
+      <div class="term-title">normal operating conditions</div>
+    </a>
+    
+    <a class="term-card" href="terms/normal-use.html">
+      <div class="term-title">normal use</div>
+    </a>
+    
+    <a class="term-card" href="terms/operator.html">
+      <div class="term-title">operator</div>
+    </a>
+    
+    <a class="term-card" href="terms/organic-recycling.html">
+      <div class="term-title">organic recycling</div>
+    </a>
+    
+    <a class="term-card" href="terms/packaging.html">
+      <div class="term-title">packaging</div>
+    </a>
+    
+    <a class="term-card" href="terms/part.html">
+      <div class="term-title">part</div>
+    </a>
+    
+    <a class="term-card" href="terms/performance.html">
+      <div class="term-title">performance</div>
+    </a>
+    
+    <a class="term-card" href="terms/post-consumer.html">
+      <div class="term-title">post-consumer</div>
+    </a>
+    
+    <a class="term-card" href="terms/post-consumer-material.html">
+      <div class="term-title">post-consumer material</div>
+    </a>
+    
+    <a class="term-card" href="terms/post-consumer-recycled-material.html">
+      <div class="term-title">post-consumer recycled material</div>
+    </a>
+    
+    <a class="term-card" href="terms/pre-consumer.html">
+      <div class="term-title">pre-consumer</div>
+    </a>
+    
+    <a class="term-card" href="terms/pre-consumer-material.html">
+      <div class="term-title">pre-consumer material</div>
+    </a>
+    
+    <a class="term-card" href="terms/pre-consumer-recycled-material.html">
+      <div class="term-title">pre-consumer recycled material</div>
+    </a>
+    
+    <a class="term-card" href="terms/preparing-for-re-use.html">
+      <div class="term-title">preparing for re-use</div>
+    </a>
+    
+    <a class="term-card" href="terms/preparing-for-re-use-operator.html">
+      <div class="term-title">preparing for re-use operator</div>
+    </a>
+    
+    <a class="term-card" href="terms/primary-data.html">
+      <div class="term-title">primary data</div>
+    </a>
+    
+    <a class="term-card" href="terms/primary-function.html">
+      <div class="term-title">primary function</div>
+    </a>
+    
+    <a class="term-card" href="terms/primary-material.html">
+      <div class="term-title">primary material</div>
+    </a>
+    
+    <a class="term-card" href="terms/process.html">
+      <div class="term-title">process</div>
+    </a>
+    
+    <a class="term-card" href="terms/process-waste.html">
+      <div class="term-title">process waste</div>
+    </a>
+    
+    <a class="term-card" href="terms/product.html">
+      <div class="term-title">product</div>
+    </a>
+    
+    <a class="term-card" href="terms/product-category-rules.html">
+      <div class="term-title">product category rules</div>
+    </a>
+    
+    <a class="term-card" href="terms/product-circularity-data-sheet.html">
+      <div class="term-title">product circularity data sheet</div>
+    </a>
+    
+    <a class="term-card" href="terms/product-circularity-data-sheet-statement.html">
+      <div class="term-title">product circularity data sheet statement</div>
+    </a>
+    
+    <a class="term-card" href="terms/product-circularity-data-sheet-template.html">
+      <div class="term-title">product circularity data sheet template</div>
+    </a>
+    
+    <a class="term-card" href="terms/product-part.html">
+      <div class="term-title">product part</div>
+    </a>
+    
+    <a class="term-card" href="terms/product-specific-rules.html">
+      <div class="term-title">product specific rules</div>
+    </a>
+    
+    <a class="term-card" href="terms/product-system.html">
+      <div class="term-title">product system</div>
+    </a>
+    
+    <a class="term-card" href="terms/professional-repairer.html">
+      <div class="term-title">professional repairer</div>
+    </a>
+    
+    <a class="term-card" href="terms/qualitative-indicator.html">
+      <div class="term-title">qualitative indicator</div>
+    </a>
+    
+    <a class="term-card" href="terms/quantitative-indicator.html">
+      <div class="term-title">quantitative indicator</div>
+    </a>
+    
+    <a class="term-card" href="terms/raw-material.html">
+      <div class="term-title">raw material</div>
+    </a>
+    
+    <a class="term-card" href="terms/re-usable-electrical-and-electronic-equipment.html">
+      <div class="term-title">re-usable electrical and electronic equipment</div>
+    </a>
+    
+    <a class="term-card" href="terms/re-use.html">
+      <div class="term-title">re-use</div>
+    </a>
+    
+    <a class="term-card" href="terms/recoverability.html">
+      <div class="term-title">recoverability</div>
+    </a>
+    
+    <a class="term-card" href="terms/recoverability-rate.html">
+      <div class="term-title">recoverability rate</div>
+    </a>
+    
+    <a class="term-card" href="terms/recovered-material.html">
+      <div class="term-title">recovered material</div>
+    </a>
+    
+    <a class="term-card" href="terms/recovery.html">
+      <div class="term-title">recovery</div>
+    </a>
+    
+    <a class="term-card" href="terms/recyclability.html">
+      <div class="term-title">recyclability</div>
+    </a>
+    
+    <a class="term-card" href="terms/recyclability-rate.html">
+      <div class="term-title">recyclability rate</div>
+    </a>
+    
+    <a class="term-card" href="terms/recyclate.html">
+      <div class="term-title">recyclate</div>
+    </a>
+    
+    <a class="term-card" href="terms/recycled-content.html">
+      <div class="term-title">recycled content</div>
+    </a>
+    
+    <a class="term-card" href="terms/recycled-material.html">
+      <div class="term-title">recycled material</div>
+    </a>
+    
+    <a class="term-card" href="terms/recycling.html">
+      <div class="term-title">recycling</div>
+    </a>
+    
+    <a class="term-card" href="terms/reee-warranty.html">
+      <div class="term-title">REEE warranty</div>
+    </a>
+    
+    <a class="term-card" href="terms/reference-flow.html">
+      <div class="term-title">reference flow</div>
+    </a>
+    
+    <a class="term-card" href="terms/reference-product.html">
+      <div class="term-title">reference product</div>
+    </a>
+    
+    <a class="term-card" href="terms/reference-service-life.html">
+      <div class="term-title">reference service life</div>
+    </a>
+    
+    <a class="term-card" href="terms/refurbishing.html">
+      <div class="term-title">refurbishing</div>
+    </a>
+    
+    <a class="term-card" href="terms/regrind.html">
+      <div class="term-title">regrind</div>
+    </a>
+    
+    <a class="term-card" href="terms/regulated-critical-raw-material.html">
+      <div class="term-title">regulated critical raw material</div>
+    </a>
+    
+    <a class="term-card" href="terms/releases.html">
+      <div class="term-title">releases</div>
+    </a>
+    
+    <a class="term-card" href="terms/reliability.html">
+      <div class="term-title">reliability</div>
+    </a>
+    
+    <a class="term-card" href="terms/remanufacture.html">
+      <div class="term-title">remanufacture</div>
+    </a>
+    
+    <a class="term-card" href="terms/remanufacturing.html">
+      <div class="term-title">remanufacturing</div>
+    </a>
+    
+    <a class="term-card" href="terms/renewable-energy.html">
+      <div class="term-title">renewable energy</div>
+    </a>
+    
+    <a class="term-card" href="terms/renewable-resource.html">
+      <div class="term-title">renewable resource</div>
+    </a>
+    
+    <a class="term-card" href="terms/repair.html">
+      <div class="term-title">repair</div>
+    </a>
+    
+    <a class="term-card" href="terms/reporting-threshold-level.html">
+      <div class="term-title">reporting threshold level</div>
+    </a>
+    
+    <a class="term-card" href="terms/reprocessing.html">
+      <div class="term-title">reprocessing</div>
+    </a>
+    
+    <a class="term-card" href="terms/resource.html">
+      <div class="term-title">resource</div>
+    </a>
+    
+    <a class="term-card" href="terms/reusability.html">
+      <div class="term-title">reusability</div>
+    </a>
+    
+    <a class="term-card" href="terms/reuse.html">
+      <div class="term-title">reuse</div>
+    </a>
+    
+    <a class="term-card" href="terms/reused-content.html">
+      <div class="term-title">reused content</div>
+    </a>
+    
+    <a class="term-card" href="terms/secondary-data.html">
+      <div class="term-title">secondary data</div>
+    </a>
+    
+    <a class="term-card" href="terms/secondary-function.html">
+      <div class="term-title">secondary function</div>
+    </a>
+    
+    <a class="term-card" href="terms/secondary-material.html">
+      <div class="term-title">secondary material</div>
+    </a>
+    
+    <a class="term-card" href="terms/service-life.html">
+      <div class="term-title">service life</div>
+    </a>
+    
+    <a class="term-card" href="terms/shredding.html">
+      <div class="term-title">shredding</div>
+    </a>
+    
+    <a class="term-card" href="terms/special-destruction-treatment.html">
+      <div class="term-title">special destruction treatment</div>
+    </a>
+    
+    <a class="term-card" href="terms/stakeholder.html">
+      <div class="term-title">stakeholder</div>
+    </a>
+    
+    <a class="term-card" href="terms/substance.html">
+      <div class="term-title">substance</div>
+    </a>
+    
+    <a class="term-card" href="terms/substance-group.html">
+      <div class="term-title">substance group</div>
+    </a>
+    
+    <a class="term-card" href="terms/system-boundary.html">
+      <div class="term-title">system boundary</div>
+    </a>
+    
+    <a class="term-card" href="terms/tertiary-function.html">
+      <div class="term-title">tertiary function</div>
+    </a>
+    
+    <a class="term-card" href="terms/total-e-waste-generated.html">
+      <div class="term-title">total e-waste generated</div>
+    </a>
+    
+    <a class="term-card" href="terms/total-eee-placed-on-the-market-pom.html">
+      <div class="term-title">total EEE Placed on the Market (POM)</div>
+    </a>
+    
+    <a class="term-card" href="terms/total-shipping-mass.html">
+      <div class="term-title">total shipping mass</div>
+    </a>
+    
+    <a class="term-card" href="terms/treatment.html">
+      <div class="term-title">treatment</div>
+    </a>
+    
+    <a class="term-card" href="terms/treatment-operator.html">
+      <div class="term-title">treatment operator</div>
+    </a>
+    
+    <a class="term-card" href="terms/update.html">
+      <div class="term-title">update</div>
+    </a>
+    
+    <a class="term-card" href="terms/upgradability.html">
+      <div class="term-title">upgradability</div>
+    </a>
+    
+    <a class="term-card" href="terms/upgrade.html">
+      <div class="term-title">upgrade</div>
+    </a>
+    
+    <a class="term-card" href="terms/upgrading.html">
+      <div class="term-title">upgrading</div>
+    </a>
+    
+    <a class="term-card" href="terms/urban-mining.html">
+      <div class="term-title">urban mining</div>
+    </a>
+    
+    <a class="term-card" href="terms/use-phase.html">
+      <div class="term-title">use phase</div>
+    </a>
+    
+    <a class="term-card" href="terms/use-stage.html">
+      <div class="term-title">use stage</div>
+    </a>
+    
+    <a class="term-card" href="terms/useful-life.html">
+      <div class="term-title">useful life</div>
+    </a>
+    
+    <a class="term-card" href="terms/viable-recovery.html">
+      <div class="term-title">viable recovery</div>
+    </a>
+    
+    <a class="term-card" href="terms/waste.html">
+      <div class="term-title">waste</div>
+    </a>
+    
+    <a class="term-card" href="terms/waste-collection.html">
+      <div class="term-title">waste collection</div>
+    </a>
+    
+    <a class="term-card" href="terms/waste-electrical-and-electronic-equipment.html">
+      <div class="term-title">waste electrical and electronic equipment</div>
+    </a>
+    
+    <a class="term-card" href="terms/waste-management.html">
+      <div class="term-title">waste management</div>
+    </a>
+    
+    <a class="term-card" href="terms/wear-out-failure.html">
+      <div class="term-title">wear-out failure</div>
+    </a>
+    
+  </section>
+
+</main>
+
+<script src="search.js"></script>
+
+<script>
+/* Smooth background parallax – Safari safe */
+window.addEventListener("scroll",()=>{
+  document.body.style.backgroundPosition =
+    `center ${-window.scrollY * 0.12}px`;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ISO 59004</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1200px at 15% 10%, #dbe6ff, transparent 60%),
+    radial-gradient(1100px at 85% 20%, #e3f6ef, transparent 55%),
+    radial-gradient(1000px at 50% 90%, #fde7f3, transparent 60%),
+    linear-gradient(180deg,#edf3ff,#ffffff 45%,#f6f2ff);
+
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* TOP NAV */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+
+  padding:14px 24px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.back-link{
+  font-size:.9rem;
+  font-weight:500;
+  text-decoration:none;
+  color:#1d1d1f;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.nav-center{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:40px 20px 100px;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+
+/* HEADER */
+.page-header{
+  text-align:center;
+}
+
+.page-header h1{
+  font-size:2.6rem;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin:0 0 10px;
+}
+
+.page-header p{
+  margin:0;
+  color:#6e6e73;
+  font-size:1rem;
+}
+
+/* LIST */
+.definitions-list{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.definition-card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:24px 26px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.10);
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.definition-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 26px 52px rgba(0,0,0,0.16);
+}
+
+/* CLICKABLE HEADER (TERM + STATUS) */
+.link-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+
+  text-decoration:none;
+  color:inherit;
+
+  cursor:pointer;               /* IMPORTANT */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link-wrapper:hover .term-name{
+  text-decoration:underline;
+}
+
+.link-wrapper:hover .status{
+  opacity:.9;
+}
+
+.term-name{
+  font-weight:700;
+  font-size:1.1rem;
+}
+
+/* Status badge — make 100% clickable */
+.status{
+  font-size:.75rem;
+  font-weight:700;
+  padding:6px 12px;             /* bigger click area */
+  border-radius:999px;
+  text-transform:uppercase;
+
+  cursor:pointer;               /* IMPORTANT */
+  pointer-events:auto;          /* IMPORTANT */
+  position:relative;            /* IMPORTANT */
+  z-index:2;                    /* IMPORTANT */
+}
+
+.status.modified{
+  background:#ffccd5;
+  color:#7a1c2f;
+}
+
+.status.original{
+  background:#dff3e7;
+  color:#1f6b47;
+}
+
+.definition-text{
+  font-size:1rem;
+  line-height:1.6;
+  text-align:justify;
+  color:#222;
+}
+
+@media(max-width:700px){
+  .page-header h1{font-size:2.2rem}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="javascript:history.back()" class="back-link">← Back</a>
+
+  <nav class="nav-center">
+    <a href="../index.html">Home</a>
+    <a href="../categories.html">Categories</a>
+    <a href="../sources.html">Sources</a>
+    <a href="../references.html">Ref Documents</a>
+  </nav>
+
+  <div></div>
+</header>
+
+<main class="container">
+
+  <section class="page-header">
+    <h1>ISO 59004</h1>
+    
+      <p>Circular economy — Vocabulary, principles and guidance for implementation</p>
+    
+  </section>
+
+  <section class="definitions-list">
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/circular.html">
+          <div class="term-name">circular</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">aligned with the principles for a circular economy</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/circularity.html">
+          <div class="term-name">circularity</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">degree of alignment with the principles for a circular economy</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/circularity-aspect.html">
+          <div class="term-name">circularity aspect</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">element of an organization's activities or solutions that interacts with the circular economy (3.1.1)Durability, recyclability, reusability, repairability, recoverability.</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/circularity-assessment.html">
+          <div class="term-name">circularity assessment</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">evaluation and interpretation of results and impacts from a circularity measurement</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/circularity-indicator.html">
+          <div class="term-name">circularity indicator</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">metric used to measure one or more circularity aspects</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/circularity-measurement.html">
+          <div class="term-name">circularity measurement</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">process to help determine the circularity performance through collection, calculation or compilation of data or information</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/circularity-performance.html">
+          <div class="term-name">circularity performance</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">degree to which a set of circularity aspects align with the objectives and principles for a circular economy</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/losses.html">
+          <div class="term-name">losses</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">unmanaged outflows of a resource from the system in focus that are not recovered</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/releases.html">
+          <div class="term-name">releases</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">managed emissions to air and discharges to water or land from the system in focus</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/renewable-energy.html">
+          <div class="term-name">renewable energy</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">energy from a renewable resource</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/resource.html">
+          <div class="term-name">resource</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">asset from which a solution is created or implemented</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <!-- NAME + STATUS (BOTH CLICKABLE) -->
+        <a class="link-wrapper" href="../terms/waste.html">
+          <div class="term-name">waste</div>
+
+          
+            <span class="status original">original</span>
+          
+        </a>
+
+        <div class="definition-text">resource that is no longer considered to be an asset as it, at the time, provides insufficient value to the holder</div>
+
+      </div>
+    
+  </section>
+
+</main>
+
+</body>
+</html>

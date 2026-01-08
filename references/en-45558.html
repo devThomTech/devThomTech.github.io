@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EN 45558</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1200px at 15% 10%, #dbe6ff, transparent 60%),
+    radial-gradient(1100px at 85% 20%, #e3f6ef, transparent 55%),
+    radial-gradient(1000px at 50% 90%, #fde7f3, transparent 60%),
+    linear-gradient(180deg,#edf3ff,#ffffff 45%,#f6f2ff);
+
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* TOP NAV */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+
+  padding:14px 24px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.back-link{
+  font-size:.9rem;
+  font-weight:500;
+  text-decoration:none;
+  color:#1d1d1f;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.nav-center{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:40px 20px 100px;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+
+/* HEADER */
+.page-header{
+  text-align:center;
+}
+
+.page-header h1{
+  font-size:2.6rem;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin:0 0 10px;
+}
+
+.page-header p{
+  margin:0;
+  color:#6e6e73;
+  font-size:1rem;
+}
+
+/* LIST */
+.definitions-list{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.definition-card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:24px 26px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.10);
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.definition-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 26px 52px rgba(0,0,0,0.16);
+}
+
+/* CLICKABLE HEADER */
+.link-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+
+  text-decoration:none;
+  color:inherit;
+  cursor:pointer;
+}
+
+.link-wrapper:hover .term-name{
+  text-decoration:underline;
+}
+
+.term-name{
+  font-weight:700;
+  font-size:1.1rem;
+}
+
+/* MODIFIED BADGE ONLY */
+.status{
+  font-size:.75rem;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  text-transform:uppercase;
+}
+
+.status.modified{
+  background:#ffccd5;
+  color:#7a1c2f;
+}
+
+.definition-text{
+  font-size:1rem;
+  line-height:1.6;
+  text-align:justify;
+  color:#222;
+}
+
+@media(max-width:700px){
+  .page-header h1{font-size:2.2rem}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="javascript:history.back()" class="back-link">← Back</a>
+
+  <nav class="nav-center">
+    <a href="../index.html">Home</a>
+    <a href="../categories.html">Categories</a>
+    <a href="../sources.html">Sources</a>
+    <a href="../references.html">Ref Documents</a>
+  </nav>
+
+  <div></div>
+</header>
+
+<main class="container">
+
+  <section class="page-header">
+    <h1>EN 45558</h1>
+    
+      <p>General method to declare the use of critical raw materials in energy-related products</p>
+    
+  </section>
+
+  <section class="definitions-list">
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/critical-raw-material.html">
+          <div class="term-name">critical raw material</div>
+
+          
+        </a>
+
+        <div class="definition-text">materials  which,  according  to  a  defined  classification  methodology,  are  economically  important,  and  have  a  high-risk associated with their supply</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/declarable-substance.html">
+          <div class="term-name">declarable substance</div>
+
+          
+        </a>
+
+        <div class="definition-text">substance that meets specified criteria for reporting</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/declarable-substance-group.html">
+          <div class="term-name">declarable substance group</div>
+
+          
+        </a>
+
+        <div class="definition-text">substance group that meets specified criteria for reporting</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/declarable-substance-list.html">
+          <div class="term-name">declarable substance list</div>
+
+          
+        </a>
+
+        <div class="definition-text">list of declarable substances and/or declarable substance groups each with a reporting threshold for a reportable application(s) which has a mandatory or optional reporting requirement when contained at or above its maximum threshold value within a product, product part or material</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/material.html">
+          <div class="term-name">material</div>
+
+          
+        </a>
+
+        <div class="definition-text">substance or mixture of substances within a product or product part</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/material-declaration.html">
+          <div class="term-name">material declaration</div>
+
+          
+        </a>
+
+        <div class="definition-text">declaration of certain substances and/or substance groups contained within a product, product part, or material as applicable</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/non-regulated-critical-raw-material.html">
+          <div class="term-name">non-regulated critical raw material</div>
+
+          
+        </a>
+
+        <div class="definition-text">critical raw material for which no specific regulatory requirements have been set</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/product-part.html">
+          <div class="term-name">product part</div>
+
+          
+        </a>
+
+        <div class="definition-text">sub-unit of a product</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/regulated-critical-raw-material.html">
+          <div class="term-name">regulated critical raw material</div>
+
+          
+        </a>
+
+        <div class="definition-text">critical raw material for which specific regulatory requirement has been set</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/reporting-threshold-level.html">
+          <div class="term-name">reporting threshold level</div>
+
+          
+        </a>
+
+        <div class="definition-text">concentration  limit  at  or  above  which  the  presence  of  a  declarable  substance  in  a  material,  product  part   or product is declared</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/substance.html">
+          <div class="term-name">substance</div>
+
+          
+        </a>
+
+        <div class="definition-text">chemical elements and their compounds in the natural state or obtained by any production process, including any additive necessary to preserve the stability of the product and any impurites deriving from the process used, but excluding any solvent which can be separated without affecting the stability of the substance or changing its composition</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/substance-group.html">
+          <div class="term-name">substance group</div>
+
+          
+        </a>
+
+        <div class="definition-text">two or more substances, that share at least one chemical sub-structure, or chemical or physical property under a generic name</div>
+
+      </div>
+    
+  </section>
+
+</main>
+
+</body>
+</html>

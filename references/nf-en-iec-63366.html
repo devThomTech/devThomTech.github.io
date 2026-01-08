@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NF EN IEC 63366</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1200px at 15% 10%, #dbe6ff, transparent 60%),
+    radial-gradient(1100px at 85% 20%, #e3f6ef, transparent 55%),
+    radial-gradient(1000px at 50% 90%, #fde7f3, transparent 60%),
+    linear-gradient(180deg,#edf3ff,#ffffff 45%,#f6f2ff);
+
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* TOP NAV */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+
+  padding:14px 24px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.back-link{
+  font-size:.9rem;
+  font-weight:500;
+  text-decoration:none;
+  color:#1d1d1f;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.nav-center{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:40px 20px 100px;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+
+/* HEADER */
+.page-header{
+  text-align:center;
+}
+
+.page-header h1{
+  font-size:2.6rem;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin:0 0 10px;
+}
+
+.page-header p{
+  margin:0;
+  color:#6e6e73;
+  font-size:1rem;
+}
+
+/* LIST */
+.definitions-list{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.definition-card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:24px 26px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.10);
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.definition-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 26px 52px rgba(0,0,0,0.16);
+}
+
+/* CLICKABLE HEADER */
+.link-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+
+  text-decoration:none;
+  color:inherit;
+  cursor:pointer;
+}
+
+.link-wrapper:hover .term-name{
+  text-decoration:underline;
+}
+
+.term-name{
+  font-weight:700;
+  font-size:1.1rem;
+}
+
+/* MODIFIED BADGE ONLY */
+.status{
+  font-size:.75rem;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  text-transform:uppercase;
+}
+
+.status.modified{
+  background:#ffccd5;
+  color:#7a1c2f;
+}
+
+.definition-text{
+  font-size:1rem;
+  line-height:1.6;
+  text-align:justify;
+  color:#222;
+}
+
+@media(max-width:700px){
+  .page-header h1{font-size:2.2rem}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="javascript:history.back()" class="back-link">← Back</a>
+
+  <nav class="nav-center">
+    <a href="../index.html">Home</a>
+    <a href="../categories.html">Categories</a>
+    <a href="../sources.html">Sources</a>
+    <a href="../references.html">Ref Documents</a>
+  </nav>
+
+  <div></div>
+</header>
+
+<main class="container">
+
+  <section class="page-header">
+    <h1>NF EN IEC 63366</h1>
+    
+      <p>Product category rules for life cycle assessment of electrical and electronic products and systems</p>
+    
+  </section>
+
+  <section class="definitions-list">
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/cut-off-criteria.html">
+          <div class="term-name">cut-off criteria</div>
+
+          
+        </a>
+
+        <div class="definition-text">specification of the amount of material or energy flow or the level of environmental significance associated with unit processes or product system to be excluded from a study</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/declared-unit.html">
+          <div class="term-name">declared unit</div>
+
+          
+        </a>
+
+        <div class="definition-text">quantity of the product used as a reference unit in a Type III environmental declaration or footprint communication, based on one or more information modules</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/energy-recovery.html">
+          <div class="term-name">energy recovery</div>
+
+          
+        </a>
+
+        <div class="definition-text">production of useful energy through direct and controlled combustion or other processing of waste</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/environmental-impact.html">
+          <div class="term-name">environmental impact</div>
+
+          
+        </a>
+
+        <div class="definition-text">change to the environment, whether adverse or beneficial, wholly or partly resulting from environmental aspects</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/environmental-product-declaration.html">
+          <div class="term-name">environmental product declaration</div>
+
+          
+        </a>
+
+        <div class="definition-text">claim which indicates the environmental aspects of a product or service</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/waste-collection.html">
+          <div class="term-name">waste collection</div>
+
+          
+        </a>
+
+        <div class="definition-text">gathering of waste, including the preliminary sorting and preliminary storage of waste for the purpose of transport to a waste treatment facility or waste disposal site</div>
+
+      </div>
+    
+  </section>
+
+</main>
+
+</body>
+</html>

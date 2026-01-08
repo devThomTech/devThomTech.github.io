@@ -1,0 +1,1418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sources</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1200px at 15% 10%, #dbe6ff, transparent 60%),
+    radial-gradient(1100px at 85% 20%, #e3f6ef, transparent 55%),
+    radial-gradient(1000px at 50% 90%, #fde7f3, transparent 60%),
+    linear-gradient(180deg,#edf3ff,#ffffff 45%,#f6f2ff);
+
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* TOP NAV */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  padding:14px 24px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.nav-center{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+}
+
+.back-link{
+  font-size:.9rem;
+  font-weight:500;
+  text-decoration:none;
+  color:#1d1d1f;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+/* CONTAINER */
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:40px 20px 100px;
+}
+
+/* HEADER */
+.page-header{
+  text-align:center;
+  margin-bottom:48px;
+}
+
+.page-header h1{
+  font-size:2.6rem;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin-bottom:12px;
+}
+
+.page-header p{
+  color:#6e6e73;
+  font-size:1rem;
+}
+
+/* SOURCES LIST */
+.sources-list{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+/* MAKE WHOLE CARD CLICKABLE */
+.source-card{
+  display:block;
+  text-decoration:none;
+  color:inherit;
+
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:22px 26px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.10);
+
+  transition:transform .25s cubic-bezier(.4,0,.2,1),
+             box-shadow .25s ease;
+}
+
+.source-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 26px 52px rgba(0,0,0,0.16);
+}
+
+.source-line{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:baseline;
+}
+
+.source-line .ref{
+  font-weight:700;
+  font-size:1.05rem;
+}
+
+.source-line .date{
+  font-size:.85rem;
+  color:#666;
+}
+
+.source-line .title{
+  font-size:.95rem;
+  color:#333;
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="javascript:history.back()" class="back-link">← Back</a>
+
+  <nav class="nav-center">
+    <a href="index.html">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="sources.html">Sources</a>
+    <a href="references.html">Ref Documents</a>
+  </nav>
+
+  <div></div>
+</header>
+
+<main class="container">
+
+  <section class="page-header">
+    <h1>Sources</h1>
+    <p>Standards & reference documents</p>
+  </section>
+
+  <section class="sources-list">
+
+    
+      <a class="source-card"
+         href="sources/iec-60050-192.html">
+
+        <div class="source-line">
+          <span class="ref">IEC 60050-192</span>
+          
+            <span class="date">– 2015</span>
+          
+          
+            <span class="title">– International Electrotechnical Vocabulary (IEV) - Part 192: Dependability</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-82474-1.html">
+
+        <div class="source-line">
+          <span class="ref">IEC 82474-1</span>
+          
+            <span class="date">– 2025</span>
+          
+          
+            <span class="title">– Part 1: General requirements</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-59014.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 59014</span>
+          
+            <span class="date">– 2024</span>
+          
+          
+            <span class="title">– Environmental management and circular economy — Sustainability and traceability of the recovery of secondary materials — Principles, requirements and guidance</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/clc-tr-45550.html">
+
+        <div class="source-line">
+          <span class="ref">CLC/TR 45550</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– Definitions related to material efficiency</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/clc-ts-50625-4.html">
+
+        <div class="source-line">
+          <span class="ref">CLC/TS  50625-4</span>
+          
+            <span class="date">– 2017</span>
+          
+          
+            <span class="title">– Collection, logistics & treatment requirements for WEEE - Part 4: Specification for the collection and logistics associated with WEEE</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/directive-eu-2018-851.html">
+
+        <div class="source-line">
+          <span class="ref">Directive  (EU)  2018/851</span>
+          
+            <span class="date">– 2018</span>
+          
+          
+            <span class="title">– European Parliament and of the Council of 30 May 2018 amending Directive 2008/98/EC on waste</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/directive-1999-31-ec.html">
+
+        <div class="source-line">
+          <span class="ref">Directive 1999/31/EC</span>
+          
+            <span class="date">– 1999</span>
+          
+          
+            <span class="title">– Council Directive 1999/31/EC of 26 April 1999 on the landfill of waste</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/directive-2008-98-ec.html">
+
+        <div class="source-line">
+          <span class="ref">Directive 2008/98/EC</span>
+          
+            <span class="date">– 2008</span>
+          
+          
+            <span class="title">– European Parliament and of the Council of 19 November 2008 on waste and repealing certain Directives</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/directive-2009-28-ec.html">
+
+        <div class="source-line">
+          <span class="ref">Directive 2009/28/EC</span>
+          
+            <span class="date">– 2009</span>
+          
+          
+            <span class="title">– Directive 2009/28/EC of the European Parliament and of the Council of 23 April 2009 on the promotion of the use of energy from renewable sources and amending and subsequently repealing Directives 2001/77/EC and 2003/30/EC</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/directive-2012-19-eu.html">
+
+        <div class="source-line">
+          <span class="ref">Directive 2012/19/EU</span>
+          
+            <span class="date">– 2012</span>
+          
+          
+            <span class="title">– Directive 2012/19/EU of the European Parliament and of the Council of 4 July 2012 on waste electrical and electronic equipment (WEEE)</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-12940.html">
+
+        <div class="source-line">
+          <span class="ref">EN 12940</span>
+          
+            <span class="date">– 2004</span>
+          
+          
+            <span class="title">– Footwear manufacturing wastes - Waste classification and management</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-45552.html">
+
+        <div class="source-line">
+          <span class="ref">EN 45552</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– General method for the assessment of the durability of energy-related products</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-45553.html">
+
+        <div class="source-line">
+          <span class="ref">EN 45553</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– General method for the assessment of the ability to remanufacture energy-related products</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-45554.html">
+
+        <div class="source-line">
+          <span class="ref">EN 45554</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– General methods for the assessment of the ability to repair, reuse and upgrade energy-related products</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-45555.html">
+
+        <div class="source-line">
+          <span class="ref">EN 45555</span>
+          
+            <span class="date">– 2019</span>
+          
+          
+            <span class="title">– General methods for assessing the recyclability and recoverability of energy-related products</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-45557.html">
+
+        <div class="source-line">
+          <span class="ref">EN 45557</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– General method for assessing the proportion of recycled material content in energy-related products</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-45558.html">
+
+        <div class="source-line">
+          <span class="ref">EN 45558</span>
+          
+            <span class="date">– 2019</span>
+          
+          
+            <span class="title">– General method to declare the use of critical raw materials in energy-related products</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-45560.html">
+
+        <div class="source-line">
+          <span class="ref">EN 45560</span>
+          
+            <span class="date">– 2024</span>
+          
+          
+            <span class="title">– Method to achieve circular designs of products</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-50598-3.html">
+
+        <div class="source-line">
+          <span class="ref">EN 50598-3</span>
+          
+            <span class="date">– 2015</span>
+          
+          
+            <span class="title">– Ecodesign for power drive systems, motor starters, power electronics and their driven applications - Part 3: Quantitative eco design approach through life cycle assessment including product category rules and the content of environmental declarations</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-50614.html">
+
+        <div class="source-line">
+          <span class="ref">EN 50614</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– Requirements for the preparing for re-use of waste electrical and electronic equipment</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-50625-1.html">
+
+        <div class="source-line">
+          <span class="ref">EN 50625-1</span>
+          
+            <span class="date">– 2014</span>
+          
+          
+            <span class="title">– Collection, logistics & Treatment requirements for WEEE - Part 1: General treatment requirements</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-50693.html">
+
+        <div class="source-line">
+          <span class="ref">EN 50693</span>
+          
+            <span class="date">– 2019</span>
+          
+          
+            <span class="title">– Product category rules for life cycle assessments of electronic and electrical products and systems</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-62542.html">
+
+        <div class="source-line">
+          <span class="ref">EN 62542</span>
+          
+            <span class="date">– 2017</span>
+          
+          
+            <span class="title">– Environmental standardization for electrical and electronic products and systems - Glossary of terms</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-iso-14001.html">
+
+        <div class="source-line">
+          <span class="ref">EN ISO 14001</span>
+          
+            <span class="date">– 2015</span>
+          
+          
+            <span class="title">– Environmental management systems — Requirements with guidance for use</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-iso-14025.html">
+
+        <div class="source-line">
+          <span class="ref">EN ISO 14025</span>
+          
+            <span class="date">– 2010</span>
+          
+          
+            <span class="title">– Environmental labels and declarations — Type III environmental declarations — Principles and procedures</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-iso-14040.html">
+
+        <div class="source-line">
+          <span class="ref">EN ISO 14040</span>
+          
+            <span class="date">– 2006</span>
+          
+          
+            <span class="title">– Environmental management — Life cycle assessment — Principles and framework</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-iso-14050.html">
+
+        <div class="source-line">
+          <span class="ref">EN ISO 14050</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– Environmental management — Vocabulary</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-iso-15270.html">
+
+        <div class="source-line">
+          <span class="ref">EN ISO 15270</span>
+          
+            <span class="date">– 2008</span>
+          
+          
+            <span class="title">– Plastics — Guidelines for the recovery and recycling of plastics waste</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/en-iso-9000.html">
+
+        <div class="source-line">
+          <span class="ref">EN ISO 9000</span>
+          
+            <span class="date">– 2005</span>
+          
+          
+            <span class="title">– Quality management systems — Fundamentals and vocabulary</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/eu-2024-1834.html">
+
+        <div class="source-line">
+          <span class="ref">EU 2024/1834</span>
+          
+            <span class="date">– 2024</span>
+          
+          
+            <span class="title">– Commission Regulation (EU) 2024/1834 of 3 July 2024 implementing Directive 2009/125/EC of the European Parliament and of the Council with regard to ecodesign requirements for fans driven by motors with an electric input power between 125 W and 500 kW and repealing Commission Regulation (EU)</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/eu-regulation-765.html">
+
+        <div class="source-line">
+          <span class="ref">EU Regulation 765</span>
+          
+            <span class="date">– 2008</span>
+          
+          
+            <span class="title">– Regulation (EC) No 765/2008 of the European Parliament and of the Council of 9 July 2008 setting out the requirements for accreditation and market surveillance relating to the marketing of products and repealing Regulation (EEC) No 339/93</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/ga-x-30-12.html">
+
+        <div class="source-line">
+          <span class="ref">GA X 30-12</span>
+          
+            <span class="date">– 2004</span>
+          
+          
+            <span class="title">– GA X 30-12</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/ghs.html">
+
+        <div class="source-line">
+          <span class="ref">GHS</span>
+          
+            <span class="date">– 2017</span>
+          
+          
+            <span class="title">– Globally Harmonized System of Classification and Labelling of Chemicals (GHS)</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-6-2075.html">
+
+        <div class="source-line">
+          <span class="ref">IEC 6 2075</span>
+          
+            <span class="date">– 2012</span>
+          
+          
+            <span class="title">– Audio/video, information and communication technology equipment - Environmentally conscious design</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-60050-193.html">
+
+        <div class="source-line">
+          <span class="ref">IEC 60050-193</span>
+          
+            <span class="date">– 2024</span>
+          
+          
+            <span class="title">– International Electrotechnical Vocabulary (IEV) -. Part 193: Circular economy and material efficiency</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-60050-904.html">
+
+        <div class="source-line">
+          <span class="ref">IEC 60050-904</span>
+          
+            <span class="date">– 2014</span>
+          
+          
+            <span class="title">– International Electrotechnical Vocabulary (IEV) - Part 904: Environmental standardization for electrical and electronic products and systems</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-61226.html">
+
+        <div class="source-line">
+          <span class="ref">IEC 61226</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– Nuclear power plants - Instrumentation, control and electrical power systems important to safety - Categorization of functions and classification of systems</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-62430.html">
+
+        <div class="source-line">
+          <span class="ref">IEC 62430</span>
+          
+            <span class="date">– 2019</span>
+          
+          
+            <span class="title">– Environmentally conscious design (ECD) - Principles, requirements and guidance</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-62474.html">
+
+        <div class="source-line">
+          <span class="ref">IEC 62474</span>
+          
+            <span class="date">– 2018</span>
+          
+          
+            <span class="title">– Material declaration for products of and for the electrotechnical industry</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-62542.html">
+
+        <div class="source-line">
+          <span class="ref">IEC 62542</span>
+          
+            <span class="date">– 2013</span>
+          
+          
+            <span class="title">– Environmental standardization for electrical and electronic products and systems - Glossary of terms</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-guide-109.html">
+
+        <div class="source-line">
+          <span class="ref">IEC Guide 109</span>
+          
+            <span class="date">– 2003</span>
+          
+          
+            <span class="title">– Environmental aspects - Inclusion in electrotechnical product standards</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-tr-62635.html">
+
+        <div class="source-line">
+          <span class="ref">IEC/TR 62635</span>
+          
+            <span class="date">– 2012</span>
+          
+          
+            <span class="title">– Guidelines for end-of-life information provided by manufacturers and recyclers and for recyclability rate calculation of electrical and electronic equipment</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-ts-63265.html">
+
+        <div class="source-line">
+          <span class="ref">IEC TS 63265</span>
+          
+            <span class="date">– 2022</span>
+          
+          
+            <span class="title">– Photovoltaic power systems - Reliability practices for operation</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-ts-63428.html">
+
+        <div class="source-line">
+          <span class="ref">IEC TS 63428</span>
+          
+            <span class="date">– 2024</span>
+          
+          
+            <span class="title">– Guidance on material circulation considerations in environmentally conscious design</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-cdv-60050-193.html">
+
+        <div class="source-line">
+          <span class="ref">IEC/CDV 60050-193</span>
+          
+            <span class="date">– 2024</span>
+          
+          
+            <span class="title">– International Electrotechnical Commission</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iec-pas-62596.html">
+
+        <div class="source-line">
+          <span class="ref">IEC/PAS 62596</span>
+          
+            <span class="date">– 2009</span>
+          
+          
+            <span class="title">– Electrotechnical products - Determination of restricted substances - Sampling procedure - Guidelines</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iev-192-03-15.html">
+
+        <div class="source-line">
+          <span class="ref">IEV 192-03-15</span>
+          
+            <span class="date">– 2015</span>
+          
+          
+            <span class="title">– International Electrotechnical Commission</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iev-193-06-008.html">
+
+        <div class="source-line">
+          <span class="ref">IEV 193-06-008</span>
+          
+            <span class="date">– 2025</span>
+          
+          
+            <span class="title">– International Electrotechnical Commission</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iev-871-04-22.html">
+
+        <div class="source-line">
+          <span class="ref">IEV 871-04-22</span>
+          
+            <span class="date">– 2018</span>
+          
+          
+            <span class="title">– International Electrotechnical Commission</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iev-904-04-03.html">
+
+        <div class="source-line">
+          <span class="ref">IEV 904-04-03</span>
+          
+            <span class="date">– 2014</span>
+          
+          
+            <span class="title">– International Electrotechnical Commission</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iev-904-04-09.html">
+
+        <div class="source-line">
+          <span class="ref">IEV 904-04-09</span>
+          
+            <span class="date">– 2014</span>
+          
+          
+            <span class="title">– International Electrotechnical Commission</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iev-ref-192-06-01.html">
+
+        <div class="source-line">
+          <span class="ref">IEV ref 192-06-01</span>
+          
+            <span class="date">– 2015</span>
+          
+          
+            <span class="title">– International Electrotechnical Commission</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iev-904-04-01.html">
+
+        <div class="source-line">
+          <span class="ref">IEV-904-04-01</span>
+          
+            <span class="date">– 2014</span>
+          
+          
+            <span class="title">– International Electrotechnical Commission</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-11354-1.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 11354-1</span>
+          
+            <span class="date">– 2011</span>
+          
+          
+            <span class="title">– Advanced automation technologies and their applications — Requirements for establishing manufacturing enterprise process interoperability - Part 1: Framework for enterprise interoperability</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-14001.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 14001</span>
+          
+            <span class="date">– 2015</span>
+          
+          
+            <span class="title">– Environmental management systems — Requirements with guidance for use</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-14009.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 14009</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– Environmental management systems — Guidelines for incorporating material circulation in design and development</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-14020.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 14020</span>
+          
+            <span class="date">– 2022</span>
+          
+          
+            <span class="title">– Environmental statements and programmes for products — Principles and general requirements</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-14021.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 14021</span>
+          
+            <span class="date">– 1999</span>
+          
+          
+            <span class="title">– Environmental labels and declarations — Self-declared environmental claims (Type II environmental labelling)</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-14033.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 14033</span>
+          
+            <span class="date">– 2019</span>
+          
+          
+            <span class="title">– Environmental management — Quantitative environmental information — Guidelines and examples</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-14040.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 14040</span>
+          
+            <span class="date">– 2006</span>
+          
+          
+            <span class="title">– Environmental management — Life cycle assessment — Principles and framework</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-14050.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 14050</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– Environmental management — Vocabulary</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-15270.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 15270</span>
+          
+            <span class="date">– 2008</span>
+          
+          
+            <span class="title">– Plastics — Guidelines for the recovery and recycling of plastics waste</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-15686-1.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 15686-1</span>
+          
+            <span class="date">– 2011</span>
+          
+          
+            <span class="title">– Buildings and constructed assets — Service life planning - Part 1: General principles and framework</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-16714.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 16714</span>
+          
+            <span class="date">– 2008</span>
+          
+          
+            <span class="title">– Earth-moving machinery — Recyclability and recoverability — Terminology and calculation method</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-16929.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 16929</span>
+          
+            <span class="date">– 2002</span>
+          
+          
+            <span class="title">– Plastics — Determination of the degree of disintegration of plastic materials under defined composting conditions in a pilot-scale test</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-20887.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 20887</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– Sustainability in buildings and civil engineering works — Design for disassembly and adaptability — Principles, requirements and guidance</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-21930.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 21930</span>
+          
+            <span class="date">– 2017</span>
+          
+          
+            <span class="title">– Sustainability in buildings and civil engineering works — Core rules for environmental product declarations of construction products and services</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-21931-2.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 21931-2</span>
+          
+            <span class="date">– 2019</span>
+          
+          
+            <span class="title">– Sustainability in buildings and civil engineering works — Framework for methods of assessment of the environmental, social and economic performance of construction works as a basis for sustainability assessment - Part 2: Civil engineering works</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-22628.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 22628</span>
+          
+            <span class="date">– 2002</span>
+          
+          
+            <span class="title">– Road vehicles — Recyclability and recoverability — Calculation method</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-59004.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 59004</span>
+          
+            <span class="date">– 2024</span>
+          
+          
+            <span class="title">– Circular economy — Vocabulary, principles and guidance for implementation</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-59040.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 59040</span>
+          
+            <span class="date">– 2025</span>
+          
+          
+            <span class="title">– Circular economy — Product circularity data sheet</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-6707-3.html">
+
+        <div class="source-line">
+          <span class="ref">ISO 6707-3</span>
+          
+            <span class="date">– 2022</span>
+          
+          
+            <span class="title">– Buildings and civil engineering works — Vocabulary - Part 3: Sustainability terms</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-iec-14776-321.html">
+
+        <div class="source-line">
+          <span class="ref">ISO/IEC 14776-321</span>
+          
+            <span class="date">– 2002</span>
+          
+          
+            <span class="title">– Information technology — Small Computer System Interface-3 (SCSI-3) — Part 321: SCSI-3 Block Commands (SBC)</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-iec-17000.html">
+
+        <div class="source-line">
+          <span class="ref">ISO/IEC 17000</span>
+          
+            <span class="date">– 2020</span>
+          
+          
+            <span class="title">– Conformity assessment — Vocabulary and general principles</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-iec-82474-1.html">
+
+        <div class="source-line">
+          <span class="ref">ISO/IEC 82474-1</span>
+          
+            <span class="date">– 2025</span>
+          
+          
+            <span class="title">– Material declaration - Part 1: General requirements</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-iec-guide-51.html">
+
+        <div class="source-line">
+          <span class="ref">ISO/IEC Guide 51</span>
+          
+            <span class="date">– 2014</span>
+          
+          
+            <span class="title">– Safety aspects — Guidelines for their inclusion in standards</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/iso-iec-ieee-24765.html">
+
+        <div class="source-line">
+          <span class="ref">ISO/IEC/IEEE 24765</span>
+          
+            <span class="date">– 2017</span>
+          
+          
+            <span class="title">– Systems and software engineering — Vocabulary</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/nf-en-15804-a2.html">
+
+        <div class="source-line">
+          <span class="ref">NF EN 15804+A2</span>
+          
+            <span class="date">– 2019</span>
+          
+          
+            <span class="title">– Sustainability of construction works - Environmental product declarations - Core rules for the product category of construction products</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/nf-en-62542.html">
+
+        <div class="source-line">
+          <span class="ref">NF EN 62542</span>
+          
+            <span class="date">– 2014</span>
+          
+          
+            <span class="title">– Environmental standardization for electrical and electronic products and systems - Glossary of terms</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/nf-en-iec-63366.html">
+
+        <div class="source-line">
+          <span class="ref">NF EN IEC 63366</span>
+          
+            <span class="date">– 2025</span>
+          
+          
+            <span class="title">– Product category rules for life cycle assessment of electrical and electronic products and systems</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/nf-iso-59020.html">
+
+        <div class="source-line">
+          <span class="ref">NF ISO 59020</span>
+          
+            <span class="date">– 2024</span>
+          
+          
+            <span class="title">– Circular economy - Measuring and assessing circularity performance</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/pr-en50743.html">
+
+        <div class="source-line">
+          <span class="ref">Pr EN50743</span>
+          
+            <span class="date">– 2025</span>
+          
+          
+            <span class="title">– Écoconception pour l'électronique de puissance intégrant l'approche pour les déclarations environnementales de produits et les spécifications pour l'évaluation de l'utilisation rationnelle des matériaux</span>
+          
+        </div>
+
+      </a>
+    
+      <a class="source-card"
+         href="sources/the-global-e-waste-monitor-2024.html">
+
+        <div class="source-line">
+          <span class="ref">The Global E-Waste Monitor 2024</span>
+          
+            <span class="date">– 2024</span>
+          
+          
+            <span class="title">– The Global E-Waste Monitor 2024</span>
+          
+        </div>
+
+      </a>
+    
+
+  </section>
+
+</main>
+
+</body>
+</html>

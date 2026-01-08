@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EN 50614</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1200px at 15% 10%, #dbe6ff, transparent 60%),
+    radial-gradient(1100px at 85% 20%, #e3f6ef, transparent 55%),
+    radial-gradient(1000px at 50% 90%, #fde7f3, transparent 60%),
+    linear-gradient(180deg,#edf3ff,#ffffff 45%,#f6f2ff);
+
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* TOP NAV */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+
+  padding:14px 24px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.back-link{
+  font-size:.9rem;
+  font-weight:500;
+  text-decoration:none;
+  color:#1d1d1f;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.nav-center{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:40px 20px 100px;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+
+/* HEADER */
+.page-header{
+  text-align:center;
+}
+
+.page-header h1{
+  font-size:2.6rem;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin:0 0 10px;
+}
+
+.page-header p{
+  margin:0;
+  color:#6e6e73;
+  font-size:1rem;
+}
+
+/* LIST */
+.definitions-list{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.definition-card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:24px 26px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.10);
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.definition-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 26px 52px rgba(0,0,0,0.16);
+}
+
+/* CLICKABLE HEADER */
+.link-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+
+  text-decoration:none;
+  color:inherit;
+  cursor:pointer;
+}
+
+.link-wrapper:hover .term-name{
+  text-decoration:underline;
+}
+
+.term-name{
+  font-weight:700;
+  font-size:1.1rem;
+}
+
+/* MODIFIED BADGE ONLY */
+.status{
+  font-size:.75rem;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  text-transform:uppercase;
+}
+
+.status.modified{
+  background:#ffccd5;
+  color:#7a1c2f;
+}
+
+.definition-text{
+  font-size:1rem;
+  line-height:1.6;
+  text-align:justify;
+  color:#222;
+}
+
+@media(max-width:700px){
+  .page-header h1{font-size:2.2rem}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="javascript:history.back()" class="back-link">← Back</a>
+
+  <nav class="nav-center">
+    <a href="../index.html">Home</a>
+    <a href="../categories.html">Categories</a>
+    <a href="../sources.html">Sources</a>
+    <a href="../references.html">Ref Documents</a>
+  </nav>
+
+  <div></div>
+</header>
+
+<main class="container">
+
+  <section class="page-header">
+    <h1>EN 50614</h1>
+    
+      <p>Requirements for the preparing for re-use of waste electrical and electronic equipment</p>
+    
+  </section>
+
+  <section class="definitions-list">
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/collection.html">
+          <div class="term-name">collection</div>
+
+          
+        </a>
+
+        <div class="definition-text">gathering of WEEE, including the preliminary sorting and preliminary storage of WEEE for the purposes of transport to a logistics facility or a treatment facility</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/collection-facility.html">
+          <div class="term-name">collection facility</div>
+
+          
+        </a>
+
+        <div class="definition-text">location designated for the gathering of WEEE to facilitate separate collection</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/component.html">
+          <div class="term-name">component</div>
+
+          
+        </a>
+
+        <div class="definition-text">constituent  part  of  a  device  which  cannot  be  physically  divided  into  smaller  parts  without  losing  its  particular function</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/disposal.html">
+          <div class="term-name">disposal</div>
+
+          
+        </a>
+
+        <div class="definition-text">any operation  which  is  not  recovery  even  where  the  operation  has  as  a  secondary  consequence  the  reclamation of substances or energy</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/electrical-and-electronic-equipment.html">
+          <div class="term-name">electrical and electronic equipment</div>
+
+          
+        </a>
+
+        <div class="definition-text">equipment which is dependent on electric currents or electromagnetic fields in order to work properly and equipment for the generation, transfer and measurement of such currents and fields and designed for use with a voltage rating not exceeding 1 000 volts for alternating current and 1 500 volts for direct current</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/hazardous-waste.html">
+          <div class="term-name">hazardous waste</div>
+
+          
+        </a>
+
+        <div class="definition-text">waste which exhibits one or more hazardous properties</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/logistics.html">
+          <div class="term-name">logistics</div>
+
+          
+        </a>
+
+        <div class="definition-text">planning, implementing and controlling of the transportation, handling, preliminary storage and/or sorting of WEEE from point of origin to point of delivery</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/manufacturer.html">
+          <div class="term-name">manufacturer</div>
+
+          
+        </a>
+
+        <div class="definition-text">any natural  or  legal  person  who  manufactures  a  product  or  has  a  product  designed  or  manufactured  and markets that product under his name or trademark</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/operator.html">
+          <div class="term-name">operator</div>
+
+          
+        </a>
+
+        <div class="definition-text">entity that performs one or more processes on WEEE</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/preparing-for-re-use.html">
+          <div class="term-name">preparing for re-use</div>
+
+          
+        </a>
+
+        <div class="definition-text">checking, cleaning or repairing recovery operations, by which products or components of products that have become waste are prepared so that they can be re-used without any other pre-processing</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/preparing-for-re-use-operator.html">
+          <div class="term-name">preparing for re-use operator</div>
+
+          
+        </a>
+
+        <div class="definition-text">operator responsible for the preparing for re-use of WEEE</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/re-usable-electrical-and-electronic-equipment.html">
+          <div class="term-name">re-usable electrical and electronic equipment</div>
+
+          
+        </a>
+
+        <div class="definition-text">whole equipment which was previously discarded as WEEE, which has been prepared for re-u se for the same purpose for which it was conceived</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/re-use.html">
+          <div class="term-name">re-use</div>
+
+          
+        </a>
+
+        <div class="definition-text">any operation by which products or components that are not waste are used again for the same purpose for which they were conceived</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/recovery.html">
+          <div class="term-name">recovery</div>
+
+          
+        </a>
+
+        <div class="definition-text">any operation the principal result of which is waste serving a useful purpose by replacing other materialswhich would otherwise have been used to fulfil a particular function, or waste being prepared to fulfil that function, in the plant or in the wider economy</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/recycling.html">
+          <div class="term-name">recycling</div>
+
+          
+        </a>
+
+        <div class="definition-text">any recovery operation by which waste materials are reprocessed into products, materials or substances whether for the original or other purposes. It includes the reprocessing of organic material but does not include energy recovery and the reprocessing into materials that are to be used as fuels or for backfilling operations</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/reee-warranty.html">
+          <div class="term-name">REEE warranty</div>
+
+          
+        </a>
+
+        <div class="definition-text">commitment  provided  by  the  preparing  for  re-use  operator  to  a  customer  (e.g.  private  household  or  business) promising to repair or replace or refund a REEE or REEE component that has failed post the transfer to the new user</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/treatment.html">
+          <div class="term-name">treatment</div>
+
+          
+        </a>
+
+        <div class="definition-text">recovery or disposal operations, including preparation prior to recovery or disposal</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/treatment-operator.html">
+          <div class="term-name">treatment operator</div>
+
+          
+        </a>
+
+        <div class="definition-text">operator responsible for the treatment of WEEE other than the preparing for re-u se operato</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/waste-electrical-and-electronic-equipment.html">
+          <div class="term-name">waste electrical and electronic equipment</div>
+
+          
+        </a>
+
+        <div class="definition-text">electrical  or  electronic  equipment  which  is  waste  within  the  meaning  of  Article  3(1)  of  Directive  2008/98/EC, including all components, subassemblies and consumables which are part of the product at the time of discarding</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/waste-management.html">
+          <div class="term-name">waste management</div>
+
+          
+        </a>
+
+        <div class="definition-text">collection, transport, recovery and disposal of waste, including the supervision of such operations and the after-care of disposal sites, and including actions taken as a dealer or broker</div>
+
+      </div>
+    
+  </section>
+
+</main>
+
+</body>
+</html>

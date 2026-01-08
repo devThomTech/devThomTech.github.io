@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pr EN50743</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1200px at 15% 10%, #dbe6ff, transparent 60%),
+    radial-gradient(1100px at 85% 20%, #e3f6ef, transparent 55%),
+    radial-gradient(1000px at 50% 90%, #fde7f3, transparent 60%),
+    linear-gradient(180deg,#edf3ff,#ffffff 45%,#f6f2ff);
+
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* TOP NAV */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+
+  padding:14px 24px;
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+.back-link{
+  font-size:.9rem;
+  font-weight:500;
+  text-decoration:none;
+  color:#1d1d1f;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(0,0,0,0.08);
+}
+
+.nav-center{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1000px;
+  margin:0 auto;
+  padding:40px 20px 100px;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+
+/* HEADER */
+.page-header{
+  text-align:center;
+}
+
+.page-header h1{
+  font-size:2.6rem;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin:0 0 10px;
+}
+
+.page-header p{
+  margin:0;
+  color:#6e6e73;
+  font-size:1rem;
+}
+
+/* LIST */
+.definitions-list{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.definition-card{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:24px 26px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.10);
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.definition-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 26px 52px rgba(0,0,0,0.16);
+}
+
+/* CLICKABLE HEADER */
+.link-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+
+  text-decoration:none;
+  color:inherit;
+  cursor:pointer;
+}
+
+.link-wrapper:hover .term-name{
+  text-decoration:underline;
+}
+
+.term-name{
+  font-weight:700;
+  font-size:1.1rem;
+}
+
+/* MODIFIED BADGE ONLY */
+.status{
+  font-size:.75rem;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  text-transform:uppercase;
+}
+
+.status.modified{
+  background:#ffccd5;
+  color:#7a1c2f;
+}
+
+.definition-text{
+  font-size:1rem;
+  line-height:1.6;
+  text-align:justify;
+  color:#222;
+}
+
+@media(max-width:700px){
+  .page-header h1{font-size:2.2rem}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="javascript:history.back()" class="back-link">← Back</a>
+
+  <nav class="nav-center">
+    <a href="../index.html">Home</a>
+    <a href="../categories.html">Categories</a>
+    <a href="../sources.html">Sources</a>
+    <a href="../references.html">Ref Documents</a>
+  </nav>
+
+  <div></div>
+</header>
+
+<main class="container">
+
+  <section class="page-header">
+    <h1>Pr EN50743</h1>
+    
+      <p>Écoconception pour l'électronique de puissance intégrant l'approche pour les déclarations environnementales de produits et les spécifications pour l'évaluation de l'utilisation rationnelle des matériaux</p>
+    
+  </section>
+
+  <section class="definitions-list">
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/declared-unit.html">
+          <div class="term-name">declared unit</div>
+
+          
+        </a>
+
+        <div class="definition-text">quantity of the product used as a reference unit for an environmental declaration when a functional unit cannot be directly used</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/end-of-life.html">
+          <div class="term-name">end of life</div>
+
+          
+        </a>
+
+        <div class="definition-text">life cycle stage of a product starting when it is removed from its intended use phase</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/end-of-life-treatment.html">
+          <div class="term-name">end of life treatment</div>
+
+          
+        </a>
+
+        <div class="definition-text">operations covering all activities starting when end-of-life products are disposed, and waste is handed over for recovery and/or final disposal</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/environmental-aspect.html">
+          <div class="term-name">environmental aspect</div>
+
+          
+        </a>
+
+        <div class="definition-text">element of an organization’s activities or products that interacts or can interact with the environment</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/environmental-impact.html">
+          <div class="term-name">environmental impact</div>
+
+          
+        </a>
+
+        <div class="definition-text">change to the environment whether adverse or beneficial, including possible consequences, wholly or partially resulting from an organization’s environmental aspects</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/environmental-product-declaration.html">
+          <div class="term-name">environmental product declaration</div>
+
+          
+        </a>
+
+        <div class="definition-text">environmental statement providing environmental data of a product using predetermined impact indicators and predetermined inventory indicators resulting from an LCA and, where relevant and available, additional environmental information</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/environmental-statement.html">
+          <div class="term-name">environmental statement</div>
+
+          
+        </a>
+
+        <div class="definition-text">information on one or more environmental aspect(s) or environmental impact(s) of a product which intends to inform an intended audience and intends to influence the market of this product</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/environmental-statement-programme.html">
+          <div class="term-name">environmental statement programme</div>
+
+          
+        </a>
+
+        <div class="definition-text">rules and procedures for providing an environmental statement</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/environmentally-conscious-design.html">
+          <div class="term-name">environmentally conscious design</div>
+
+          
+        </a>
+
+        <div class="definition-text">systematic approach which takes into account environmental aspects in the design and development process with the aim to reduce adverse environmental impacts</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/footprint.html">
+          <div class="term-name">footprint</div>
+
+          
+        </a>
+
+        <div class="definition-text">metric(s) used to report life cycle assessment results addressing an area of concern</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/functional-unit.html">
+          <div class="term-name">functional unit</div>
+
+          
+        </a>
+
+        <div class="definition-text">quantified performance of a product system for use as a reference unit</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/life-cycle.html">
+          <div class="term-name">life cycle</div>
+
+          
+        </a>
+
+        <div class="definition-text">consecutive and interlinked stages of a product system, from raw material acquisition or generation from natural resources to the final disposal</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/life-cycle-assessment.html">
+          <div class="term-name">life cycle assessment</div>
+
+          
+        </a>
+
+        <div class="definition-text">compilation and evaluation of the inputs, outputs and the potential environmental impacts of a product system throughout its life cycle</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/life-cycle-inventory.html">
+          <div class="term-name">life cycle inventory</div>
+
+          
+        </a>
+
+        <div class="definition-text">inventory of flows from and to nature for a product system. Inventory flows include inputs of water, energy, and raw materials, and releases to air, land, and water</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/maintenance.html">
+          <div class="term-name">maintenance</div>
+
+          
+        </a>
+
+        <div class="definition-text">combination of all technical and management actions intended to retain an item in, or restore it to, a state in which it can perform as required</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/manufacturer.html">
+          <div class="term-name">manufacturer</div>
+
+          
+        </a>
+
+        <div class="definition-text">(authorised professional repairer) professional repairer authorised by the manufacturer, importer or authorised representative to repair safety critical products they place on the market</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/packaging.html">
+          <div class="term-name">packaging</div>
+
+          
+        </a>
+
+        <div class="definition-text">material that is used to protect or contain a product during transportation, storage, marketing or use</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/professional-repairer.html">
+          <div class="term-name">professional repairer</div>
+
+          
+        </a>
+
+        <div class="definition-text">operator or undertaking which provides services of repair and professional maintenance</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/raw-material.html">
+          <div class="term-name">raw material</div>
+
+          
+        </a>
+
+        <div class="definition-text">primary or secondary material that is used to manufacture a product</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/recycling.html">
+          <div class="term-name">recycling</div>
+
+          
+        </a>
+
+        <div class="definition-text">processing of waste materials for the original purpose or for other purposes, excluding energy recovery</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/refurbishing.html">
+          <div class="term-name">refurbishing</div>
+
+          
+        </a>
+
+        <div class="definition-text">functional or aesthetical maintenance or repair of an item to restore to original, upgraded, or other predetermined form and functionality</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/repair.html">
+          <div class="term-name">repair</div>
+
+          
+        </a>
+
+        <div class="definition-text">direct action taken to effect restoration</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/update.html">
+          <div class="term-name">update</div>
+
+          
+        </a>
+
+        <div class="definition-text">write new data to a logical block without destroying the previous data</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/upgrade.html">
+          <div class="term-name">upgrade</div>
+
+          
+        </a>
+
+        <div class="definition-text">process of enhancing the functionality, performance, capacity or aesthetics of a product</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/use-stage.html">
+          <div class="term-name">use stage</div>
+
+          
+        </a>
+
+        <div class="definition-text">life cycle stage of a product starting when it has been put into service and finishing at end of service</div>
+
+      </div>
+    
+      <div class="definition-card">
+
+        <a class="link-wrapper" href="../terms/waste.html">
+          <div class="term-name">waste</div>
+
+          
+        </a>
+
+        <div class="definition-text">any substance or object which the holder discards or intends or is required to discard</div>
+
+      </div>
+    
+  </section>
+
+</main>
+
+</body>
+</html>

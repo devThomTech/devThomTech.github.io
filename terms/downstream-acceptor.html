@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>downstream acceptor</title>
+
+<style>
+/* ===============================
+   GLOBAL – Apple-like foundation
+================================ */
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,
+               "SF Pro Display","SF Pro Text",
+               "Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:#1d1d1f;
+
+  background:
+    radial-gradient(1200px at 15% 10%, #dbe6ff, transparent 60%),
+    radial-gradient(1100px at 85% 20%, #e3f6ef, transparent 55%),
+    radial-gradient(1000px at 50% 90%, #fde7f3, transparent 60%),
+    linear-gradient(180deg,#edf3ff,#ffffff 45%,#f6f2ff);
+
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ===============================
+   TOP NAV
+================================ */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+
+  padding:14px 24px;
+
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+/* Back button */
+.back-link{
+  font-size:.9rem;
+  font-weight:500;
+  color:#1d1d1f;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(0,0,0,0.08);
+  backdrop-filter:blur(10px);
+
+  transition:
+    transform .2s cubic-bezier(.4,0,.2,1),
+    box-shadow .2s ease,
+    background .2s ease;
+}
+
+.back-link:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 24px rgba(0,0,0,0.14);
+  background:rgba(255,255,255,0.9);
+}
+
+/* Center menu */
+.nav-center{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#1d1d1f;
+  font-weight:500;
+  position:relative;
+}
+
+.nav-center a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#0071e3;
+  transition:width .25s ease;
+}
+
+.nav-center a:hover::after{width:100%}
+
+/* Right spacer (keeps center aligned) */
+.nav-spacer{}
+
+/* ===============================
+   CONTAINER
+================================ */
+.container{
+  max-width:900px;
+  margin:0 auto;
+  padding:36px 20px 100px;
+  display:flex;
+  flex-direction:column;
+  gap:36px;
+}
+
+/* ===============================
+   TERM HEADER
+================================ */
+.term-header{
+  text-align:center;
+}
+
+.term-header h1{
+  font-size:2.6rem;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin-bottom:10px;
+}
+
+.term-categories{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.term-category{
+  background:rgba(255,255,255,0.7);
+  color:#3b4a66;
+  font-weight:600;
+  font-size:.85rem;
+  padding:6px 14px;
+  border-radius:999px;
+  backdrop-filter:blur(10px);
+}
+
+/* ===============================
+   DEFINITION BLOCKS
+================================ */
+.definition-block{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(18px);
+  border-radius:20px;
+  padding:26px 24px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.10);
+
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+/* Definition */
+.definition-text{
+  font-size:1rem;
+  font-weight:400;
+  line-height:1.6;
+  text-align:justify;
+  color:#222;
+}
+
+/* Source */
+.source-text{
+  font-weight:700;
+  text-align:center;
+  font-size:.95rem;
+}
+
+/* Reference */
+.reference-text{
+  font-style:italic;
+  font-size:.85rem;
+  color:#555;
+  text-align:right;
+}
+
+/* Source/Reference clickable links */
+.source-text a,
+.reference-text a{
+  color:#1d1d1f;
+  text-decoration:none;
+  border-bottom:1px solid rgba(0,0,0,0.2);
+}
+
+.source-text a:hover,
+.reference-text a:hover{
+  border-bottom-color:#0071e3;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media(max-width:600px){
+  .term-header h1{font-size:2.1rem}
+  .definition-text{font-size:.95rem}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <!-- LEFT -->
+  <a href="javascript:history.back()" class="back-link">← Back</a>
+
+  <!-- CENTER -->
+  <nav class="nav-center">
+    <a href="../index.html">Home</a>
+    <a href="../categories.html">Categories</a>
+    <a href="../sources.html">Sources</a>
+    <a href="../references.html">Ref Documents</a>
+  </nav>
+
+  <!-- RIGHT SPACER -->
+  <div class="nav-spacer"></div>
+</header>
+
+<main class="container">
+
+  <!-- TERM HEADER -->
+  <section class="term-header">
+    <h1>downstream acceptor</h1>
+    <div class="term-categories">
+      
+        <div class="term-category">End of Life</div>
+      
+    </div>
+  </section>
+
+  <!-- DEFINITIONS -->
+  
+    
+      <section class="definition-block">
+        <div class="definition-text">every acceptor in the treatment chain following after the first acceptor</div>
+        
+          <div class="source-text">
+            <a href="../sources/en-50625-1.html">EN 50625-1</a>
+          </div>
+        
+        
+          <div class="reference-text">
+            <a href="../references/en-50625-1.html">EN 50625-1</a>
+          </div>
+        
+      </section>
+    
+  
+
+</main>
+
+</body>
+</html>
