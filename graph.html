@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Graph des termes</title>
+  <style>
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: #0b0f1a;
+      color: #e6e6e6;
+    }
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      padding: 10px 14px;
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      z-index: 10;
+      display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    }
+    header .pill {
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: .9;
+    }
+    header .legend span {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-right: 12px;
+    }
+    header .dot {
+      width: 10px; height: 10px; border-radius: 999px; display: inline-block;
+    }
+    #wrap {
+      height: 100%;
+      padding-top: 54px;
+    }
+    #graph {
+      width: 100%;
+      height: calc(100vh - 54px);
+    }
+    .hint {
+      opacity: .7;
+    }
+#layout {
+  display: flex;
+  height: 100vh;
+}
+
+#main {
+  flex: 1;
+}
+
+#sidebar {
+  width: 320px;
+  background: #020617;
+  border-left: 1px solid rgba(255,255,255,.12);
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+#sidebar h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+#sidebar label {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  opacity: .85;
+}
+
+#sidebar input,
+#sidebar select,
+#sidebar button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px;
+  background: #020617;
+  color: #e5e7eb;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 6px;
+}
+
+#sidebar button {
+  margin-top: 16px;
+  cursor: pointer;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="pill">🕸️ Standard Definitions Spider Web</div>
+    <div class="pill hint">Cumulative filters • Click = focus • 2nd click = open • Drag & drop</div>
+    <div class="pill legend">
+      <span><i class="dot" style="background:#3b82f6;"></i> shared source</span>
+      <span><i class="dot" style="background:#22c55e;"></i> shared reference</span>
+      <span><i class="dot" style="background:#a855f7;"></i> source = reference</span>
+    </div>
+  </header>
+
+  <div id="layout">
+    <div id="main">
+      <svg id="graph"></svg>
+    </div>
+
+    <aside id="sidebar">
+      <h3>Filters</h3>
+
+      <label>Term (links)</label>
+      <input type="text" id="searchTermLinks" list="termSuggestions" placeholder="Select a term…" />
+      <datalist id="termSuggestions"></datalist>
+
+      <label>Definition (text)</label>
+      <input type="text" id="searchTermDef" placeholder="Word in definition…" />
+
+      <label>Reference</label>
+      <select id="refSelect">
+        <option value="">— all —</option>
+      </select>
+
+      <label>Source</label>
+      <select id="sourceSelect">
+        <option value="">— all —</option>
+      </select>
+
+      <label>Bubble size</label>
+      <select id="sizeSelect">
+        <option value="degree">Number of links</option>
+        <option value="references">Number of references</option>
+        <option value="sources">Number of sources</option>
+        <option value="definitions">Number of definitions</option>
+      </select>
+
+      <button id="resetFilters">Reset</button>
+    </aside>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script>
+    const LINK_COLOR = {
+      source: "#3b82f6",
+      reference: "#22c55e",
+      both: "#a855f7"
+    };
+    const TERM_HIGHLIGHT_COLOR = "#facc15"; // yellow
+
+    const svg = d3.select("#graph");
+    const width = () => svg.node().clientWidth;
+    const height = () => svg.node().clientHeight;
+
+    const g = svg.append("g");
+
+    const zoom = d3.zoom()
+      .scaleExtent([0.2, 4])
+      .on("zoom", (event) => g.attr("transform", event.transform));
+
+    svg.call(zoom);
+
+    const tooltip = d3.select("body").append("div")
+      .style("position","fixed")
+      .style("pointer-events","none")
+      .style("padding","8px 10px")
+      .style("background","rgba(0,0,0,.75)")
+      .style("border","1px solid rgba(255,255,255,.12)")
+      .style("border-radius","10px")
+      .style("font-size","13px")
+      .style("color","#fff")
+      .style("opacity",0);
+
+    // bubble size mode (must be defined before nodeRadius)
+    let sizeMode = "degree";
+
+    function nodeRadius(d) {
+      let value = 0;
+
+      if (sizeMode === "degree") {
+        value = d.degree || 0;
+      } else if (sizeMode === "references") {
+        value = d.reference_count || 0;
+      } else if (sizeMode === "sources") {
+        value = d.source_count || 0;
+      } else if (sizeMode === "definitions") {
+        value = (d.definitions_count || (d.definition_text ? d.definition_text.split(".").length : 1));
+      }
+
+      return 4 + value * 2;
+    }
+
+    function resetStyles(link, node) {
+      link
+        .attr("stroke-opacity", 0.55)
+        .attr("stroke-width", 1.6);
+
+      node.selectAll("circle")
+        .attr("opacity", 1);
+
+      node.selectAll("text")
+        .attr("opacity", 0.85);
+    }
+
+    function highlightNeighborhood(focusId, link, node) {
+      // set des voisins
+      const neighbors = new Set([focusId]);
+
+      link.each(d => {
+        if (d.source.id === focusId) neighbors.add(d.target.id);
+        if (d.target.id === focusId) neighbors.add(d.source.id);
+      });
+
+      link
+        .attr("stroke-opacity", d =>
+          (d.source.id === focusId || d.target.id === focusId) ? 0.95 : 0.08
+        )
+        .attr("stroke-width", d =>
+          (d.source.id === focusId || d.target.id === focusId) ? 3.2 : 1.0
+        );
+
+      node.selectAll("circle")
+        .attr("opacity", d => neighbors.has(d.id) ? 1 : 0.15);
+
+      node.selectAll("text")
+        .attr("opacity", d => neighbors.has(d.id) ? 0.95 : 0.10);
+    }
+
+    async function main() {
+      const res = await fetch("graph.json");
+      const data = await res.json();
+
+      const searchTermLinks = document.getElementById("searchTermLinks");
+      const searchTermDef = document.getElementById("searchTermDef");
+      const sourceSelect = document.getElementById("sourceSelect");
+      const refSelect = document.getElementById("refSelect");
+      const resetBtn = document.getElementById("resetFilters");
+      const termSuggestions = document.getElementById("termSuggestions");
+      const sizeSelect = document.getElementById("sizeSelect");
+      // Listen to bubble size filter changes
+      sizeSelect.onchange = () => {
+        sizeMode = sizeSelect.value;
+
+        node.select("circle")
+          .transition()
+          .duration(300)
+          .attr("r", d => nodeRadius(d));
+
+        node.select("text")
+          .attr("x", d => nodeRadius(d) + 6);
+
+        sim.force("collide", d3.forceCollide().radius(d => nodeRadius(d) + 12));
+        sim.alpha(0.4).restart();
+      };
+
+      const allSources = new Set();
+      const allRefs = new Set();
+
+      data.nodes.forEach(n => {
+        n.sources.forEach(s => allSources.add(s));
+        n.references.forEach(r => allRefs.add(r));
+      });
+
+      [...allSources].sort().forEach(s => {
+        const key = s.toLowerCase();
+        sourceSelect.innerHTML += `<option value="${key}">${s}</option>`;
+      });
+
+      [...allRefs].sort().forEach(r => {
+        refSelect.innerHTML += `<option value="${r}">${r}</option>`;
+      });
+
+      // autocomplete suggestions for terms
+      if (termSuggestions) {
+        termSuggestions.innerHTML = "";
+        data.nodes
+          .map(n => n.label)
+          .sort((a,b) => a.localeCompare(b))
+          .forEach(label => {
+            const opt = document.createElement("option");
+            opt.value = label;
+            termSuggestions.appendChild(opt);
+          });
+      }
+
+      // clear
+      g.selectAll("*").remove();
+
+      // simulation
+      const sim = d3.forceSimulation(data.nodes)
+        .force("link", d3.forceLink(data.links).id(d => d.id).distance(140).strength(0.35))
+        .force("charge", d3.forceManyBody().strength(-420))
+        .force("center", d3.forceCenter(width()/2, height()/2))
+        .force("collide", d3.forceCollide().radius(d => nodeRadius(d) + 12));
+
+      const link = g.append("g")
+        .attr("stroke-linecap","round")
+        .selectAll("line")
+        .data(data.links)
+        .join("line")
+        .attr("stroke", d => LINK_COLOR[d.type] || "#94a3b8")
+        .attr("stroke-opacity", 0.55)
+        .attr("stroke-width", 1.6);
+
+      const node = g.append("g")
+        .selectAll("g")
+        .data(data.nodes)
+        .join("g")
+        .each(function(d) { d.el = this; })
+        .call(d3.drag()
+          .on("start", (event, d) => {
+            if (!event.active) sim.alphaTarget(0.3).restart();
+            d.fx = d.x; d.fy = d.y;
+          })
+          .on("drag", (event, d) => {
+            d.fx = event.x; d.fy = event.y;
+          })
+          .on("end", (event, d) => {
+            if (!event.active) sim.alphaTarget(0);
+            // on laisse fixé; si tu veux relâcher : d.fx = null; d.fy = null;
+          })
+        );
+
+      node.append("circle")
+        .attr("r", d => nodeRadius(d))
+        .attr("fill", "rgba(255,255,255,.10)")
+        .attr("stroke", "rgba(255,255,255,.30)")
+        .attr("stroke-width", 1.2);
+
+      node.append("text")
+        .text(d => d.label)
+        .attr("x", d => nodeRadius(d) + 6)
+        .attr("y", 4)
+        .attr("font-size", 12)
+        .attr("fill", "rgba(255,255,255,.92)")
+        .attr("opacity", 0.85);
+
+      // hover tooltip
+      node.on("mousemove", (event, d) => {
+          tooltip
+            .style("opacity", 1)
+            .style("left", (event.clientX + 12) + "px")
+            .style("top", (event.clientY + 12) + "px")
+            .html(`
+              <div style="font-weight:600;margin-bottom:8px;">${d.label}</div>
+              <div>📚 Definitions : <b>${d.definitions_count}</b></div>
+              <div>🔗 Links : <b>${d.degree}</b></div>
+              <div>📄 References : <b>${d.reference_count}</b></div>
+              <div>📘 Sources : <b>${d.source_count}</b></div>
+            `);
+        })
+        .on("mouseleave", () => tooltip.style("opacity", 0));
+
+      // Helper: compute 2-hop neighborhood from a root node id
+      function computeNeighborhood(rootId, links, depth = 2) {
+        let current = new Set([rootId]);
+        let visited = new Set([rootId]);
+
+        for (let d = 0; d < depth; d++) {
+          const next = new Set();
+          links.forEach(l => {
+            if (current.has(l.source.id) && !visited.has(l.target.id)) {
+              next.add(l.target.id);
+              visited.add(l.target.id);
+            }
+            if (current.has(l.target.id) && !visited.has(l.source.id)) {
+              next.add(l.source.id);
+              visited.add(l.source.id);
+            }
+          });
+          current = next;
+        }
+        return visited;
+      }
+
+      function applyFilters() {
+        const qLink = searchTermLinks.value.trim().toLowerCase();
+        const qDef  = searchTermDef.value.trim().toLowerCase();
+        const src = sourceSelect.value;
+        const ref = refSelect.value;
+
+        let focusId = null;
+
+        // A) TERME (LIENS) — focus + direct links
+        if (qLink) {
+          const match = data.nodes.find(n => n.label.toLowerCase() === qLink);
+          if (match) focusId = match.id;
+        }
+
+        // NODE DISPLAY LOGIC (qDef = filtre strict sur le NOM du terme)
+        node.style("display", d => {
+          // Source / Reference filters
+          if (src && !d.sources.map(x => x.toLowerCase()).includes(src)) return "none";
+          if (ref && !d.references.includes(ref)) return "none";
+
+          // Définition (texte) = filtre strict sur le NOM du terme (label)
+          if (qDef) {
+            const lbl = (d.label || "").toLowerCase();
+            if (!lbl.includes(qDef)) return "none";
+          }
+
+          return "";
+        });
+
+        // NODE STYLE (qDef ne met PAS en jaune)
+        node.select("circle")
+          .attr("fill", d => {
+            return (focusId && d.id === focusId)
+              ? TERM_HIGHLIGHT_COLOR
+              : "rgba(255,255,255,.10)";
+          })
+          .attr("opacity", d => {
+            if (!focusId) return 1;
+            return d.id === focusId ? 1 : 0.25;
+          });
+
+        node.select("text")
+          .attr("opacity", d => {
+            if (!focusId) return 0.85;
+            return d.id === focusId ? 1 : 0.15;
+          });
+
+        // LINK STYLE (liens masqués si un des nœuds est filtré)
+        link
+          .style("display", d => {
+            const sVisible = d3.select(d.source.el).style("display") !== "none";
+            const tVisible = d3.select(d.target.el).style("display") !== "none";
+            return (sVisible && tVisible) ? "" : "none";
+          })
+          .attr("stroke-opacity", d => {
+            if (!focusId) return 0.55;
+            return (d.source.id === focusId || d.target.id === focusId) ? 0.95 : 0.08;
+          })
+          .attr("stroke-width", d => {
+            if (!focusId) return 1.6;
+            return (d.source.id === focusId || d.target.id === focusId) ? 3.2 : 1.0;
+          });
+      }
+
+      searchTermLinks.oninput = applyFilters;
+      searchTermDef.oninput = applyFilters;
+      sourceSelect.onchange = applyFilters;
+      refSelect.onchange = applyFilters;
+
+      resetBtn.onclick = () => {
+        searchTermLinks.value = "";
+        searchTermDef.value = "";
+        sourceSelect.value = "";
+        refSelect.value = "";
+
+        focused = null;
+        resetStyles(link, node);
+        applyFilters();
+      };
+
+      let focused = null;
+
+      // click nœud: highlight ; si reclique le même nœud => open href
+      node.on("click", (event, d) => {
+        event.stopPropagation();
+        if (focused === d.id) {
+          window.location.href = d.href;
+          return;
+        }
+        focused = d.id;
+        highlightNeighborhood(d.id, link, node);
+      });
+
+      // reset on background click
+      svg.on("click", () => {
+        focused = null;
+        resetStyles(link, node);
+      });
+
+      // reset on dblclick anywhere
+      svg.on("dblclick", () => {
+        focused = null;
+        resetStyles(link, node);
+      });
+
+      sim.on("tick", () => {
+        link
+          .attr("x1", d => d.source.x)
+          .attr("y1", d => d.source.y)
+          .attr("x2", d => d.target.x)
+          .attr("y2", d => d.target.y);
+
+        node.attr("transform", d => `translate(${d.x},${d.y})`);
+      });
+
+      // resize handling
+      window.addEventListener("resize", () => {
+        sim.force("center", d3.forceCenter(width()/2, height()/2));
+        sim.alpha(0.2).restart();
+      });
+
+      // style init
+      resetStyles(link, node);
+    }
+
+    main().catch(err => {
+      console.error(err);
+      alert("Erreur: impossible de charger graph.json (serveur local requis si restrictions du navigateur).");
+    });
+  </script>
+</body>
+</html>
